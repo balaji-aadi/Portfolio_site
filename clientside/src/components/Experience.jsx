@@ -14,10 +14,18 @@ const Details = ({
   work4,
   work5,
   work6,
+  index = 0,
 }) => {
   return (
-    <li className="my-10 first:mt-1 last:mb-0 w-[60%] mx-auto flex flex-col items-center justify-between md:w-[100%] ">
-      <div>
+    <motion.li
+      initial={{ opacity: 0, x: -24 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ x: 8 }}
+      className="my-6 first:mt-0 last:mb-0 w-full flex flex-col items-start justify-between"
+    >
+      <div className="rounded-xl p-6 border-2 border-black/5 bg-white/50 hover:border-black/15 hover:shadow-[6px_6px_0_0_rgba(0,0,0,0.08)] transition-all duration-300">
         <h3 className="capitalize font-bold text-2xl sm:font-semibold mb-4">
           {position}&nbsp;{" "}
           <Link
@@ -45,7 +53,7 @@ const Details = ({
         <br />
         <p className="w-full text-black font-medium sm:text-sm">{work6}</p>
       </div>
-    </li>
+    </motion.li>
   );
 };
 
@@ -57,28 +65,30 @@ const Experience = () => {
   });
 
   return (
-    <div className="my-32 md:my-20">
-      <div ref={ref} className="w-[75%] mx-auto relative">
+    <div className="my-8 md:my-10">
+      <div ref={ref} className="w-full max-w-3xl mx-auto relative flex flex-col gap-8">
         <motion.div
           style={{ scaleY: scrollYProgress }}
-          className="absolute left-16 top-3 w-[2px] h-full bg-black origin-top md:left-0"
+          className="absolute left-0 top-3 w-[2px] h-full bg-black origin-top sm:left-4"
         />
 
-        <ul className="w-full flex flex-col items-start justify-between ml-4">
+        <ul className="w-full flex flex-col items-start justify-between sm:ml-6 ml-5">
           <Details
-            position="Associate Software Developer | Full Time"
+            index={0}
+            position="Full Stack Developer | Full Time"
             company="Nable Invent Solutions Pvt.Ltd"
             companyLink="/Experience_Letter.pdf"
             time=" 03/10/23 to present"
             address="Vyapar Vihar Main Road Top Floor, Karan Chamber Bilaspur, Chhattisgarh, 482002"
-            work1="As a Full Stack Developer with 1.5 years of experience, I have successfully led four impactful projects currently live, including a Business Management Website and an Employee Self-Service platform. My expertise spans both frontend and backend development, where I’ve crafted seamless REST API integrations and optimized user interfaces using techniques like code splitting and useMemo for enhanced performance."
+            work1="As a Full Stack Developer with 2.5 years of experience, I have successfully led 10+ impactful projects currently live, including a Business Management Website and an Employee Self-Service platform. My expertise spans both frontend and backend development, where I’ve crafted seamless REST API integrations and optimized user interfaces using techniques like code splitting and useMemo for enhanced performance."
             work2="I’ve implemented robust state management with Redux Persist and Redux Toolkit, ensuring data integrity and application stability.My work is a testament to my commitment to delivering innovative solutions that drive efficiency and user satisfaction"
             work3="Tech stacks: HTML, CSS, Tailwind, Javascript, ReactJs, Redux toolkit, NodeJs, ExpressJs, MongoDB, Django, postgres"
           />
         </ul>
 
-        <ul className="w-full flex flex-col items-start justify-between ml-4">
+        <ul className="w-full flex flex-col items-start justify-between sm:ml-6 ml-5">
           <Details
+            index={1}
             position="Intern"
             company="Dave’s Brother Technology"
             companyLink="/Experience_Letter.pdf"
