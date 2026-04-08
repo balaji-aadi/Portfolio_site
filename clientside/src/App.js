@@ -10,6 +10,7 @@ import AboutPage from './components/AboutPage'
 import Footer from './components/Footer'
 import ProjectsPage from './components/ProjectsPage'
 import TransitionEffect from './components/TransitionEffect'
+import ScrollToTop from './components/ScrollToTop'
 // import { AnimatePresence } from 'framer-motion'
 
 
@@ -19,6 +20,7 @@ const App = () => {
     <div className='bg-white px-4 font-Montserrat'>
       <TransitionEffect />
       <BrowserRouter>
+        <ScrollToTop />
         <Navbar />
         <Routes>
           <Route path='/' element={<HomePage />} />

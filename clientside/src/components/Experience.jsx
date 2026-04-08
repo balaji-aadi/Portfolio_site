@@ -8,12 +8,8 @@ const Details = ({
   companyLink,
   time,
   address,
-  work1,
-  work2,
-  work3,
-  work4,
-  work5,
-  work6,
+  tasks = [],
+  techStack,
   index = 0,
 }) => {
   return (
@@ -41,17 +37,17 @@ const Details = ({
           {time} | {address}
         </span>
 
-        <p className="w-full text-black font-medium sm:text-sm mt-4">{work1}</p>
-        <br />
-        <p className="w-full text-black font-medium sm:text-sm">{work2}</p>
-        <br />
-        <p className="w-full text-black font-medium sm:text-sm">{work3}</p>
-        <br />
-        <p className="w-full text-black font-medium sm:text-sm">{work4}</p>
-        <br />
-        <p className="w-full text-black font-medium sm:text-sm">{work5}</p>
-        <br />
-        <p className="w-full text-black font-medium sm:text-sm">{work6}</p>
+        <ul className="list-disc leading-relaxed mt-4 space-y-2 text-black font-medium sm:text-sm ml-4  pl-4">
+          {tasks.map((task, i) => (
+            <li key={i} className="pl-1 text-black/80">{task}</li>
+          ))}
+        </ul>
+        {techStack && (
+          <div className="mt-6 inline-block bg-black/5 rounded-lg px-4 py-3 border border-black/10">
+            <span className="font-bold text-sm uppercase tracking-wider text-black mr-2">Tech Stack:</span>
+            <span className="font-medium text-black/75 text-sm">{techStack}</span>
+          </div>
+        )}
       </div>
     </motion.li>
   );
@@ -75,14 +71,20 @@ const Experience = () => {
         <ul className="w-full flex flex-col items-start justify-between sm:ml-6 ml-5">
           <Details
             index={0}
-            position="Full Stack Developer | Full Time"
-            company="Nable Invent Solutions Pvt.Ltd"
+            position="Software Developer"
+            company="Nable Invent Solutions Pvt. Ltd."
             companyLink="/Experience_Letter.pdf"
-            time=" 03/10/23 to present"
-            address="Vyapar Vihar Main Road Top Floor, Karan Chamber Bilaspur, Chhattisgarh, 482002"
-            work1="As a Full Stack Developer with 2.5 years of experience, I have successfully led 10+ impactful projects currently live, including a Business Management Website and an Employee Self-Service platform. My expertise spans both frontend and backend development, where I’ve crafted seamless REST API integrations and optimized user interfaces using techniques like code splitting and useMemo for enhanced performance."
-            work2="I’ve implemented robust state management with Redux Persist and Redux Toolkit, ensuring data integrity and application stability.My work is a testament to my commitment to delivering innovative solutions that drive efficiency and user satisfaction"
-            work3="Tech stacks: HTML, CSS, Tailwind, Javascript, ReactJs, Redux toolkit, NodeJs, ExpressJs, MongoDB, Django, postgres"
+            time="Oct 2023 – Mar 2026"
+            address="Bilaspur, Chhattisgarh"
+            tasks={[
+              "Developed and maintained 10+ production-grade web applications, including business management and employee self-service platforms.",
+              "Built scalable REST APIs using Node.js and Express, ensuring secure and efficient data handling.",
+              "Designed and optimized frontend applications using React, improving performance with techniques like code splitting and memoization.",
+              "Implemented state management using Redux Toolkit and Redux Persist, enhancing application stability and user experience.",
+              "Developed authentication and authorization systems to ensure data security and role-based access control.",
+              "Collaborated with cross-functional teams to deliver high-quality features on time."
+            ]}
+            techStack="React, Redux Toolkit, Node.js, Express.js, MongoDB, SQL, Tailwind CSS"
           />
         </ul>
 
@@ -92,13 +94,14 @@ const Experience = () => {
             position="Intern"
             company="Dave’s Brother Technology"
             companyLink="/Experience_Letter.pdf"
-            time=" 23/01/23 to 27/04/23"
-            address="3 floor, JIC, Udhyog Bhawan,
-          beside Katanga TV Tower, Jabalpur,
-          Madhya Pradesh 482002"
-            work1="Working on their core application using frontend technologies involving the React and Redux toolkit"
-            work2="Worked on a team responsible for developing a website dashboard feature that allowed users to create, update and delete items including designing and implementing a new user interface and developing the backend infrastructure to support the feature"
-            work3="Tech stacks: ReactJs, NodeJs, ExpressJs, MongoDB"
+            time="Jan 2023 – Apr 2023"
+            address="Jabalpur, Madhya Pradesh"
+            tasks={[
+              "Collaborated in a team to develop a website dashboard feature, empowering users to create, update, and delete items with an improved user interface.",
+              "Worked on core applications using frontend technologies involving React and Redux toolkit.",
+              "Developed backend infrastructure and robust endpoints to seamlessly support the new features."
+            ]}
+            techStack="ReactJs, NodeJs, ExpressJs, MongoDB"
           />
         </ul>
       </div>

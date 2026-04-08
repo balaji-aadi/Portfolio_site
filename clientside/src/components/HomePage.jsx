@@ -36,9 +36,9 @@ const HomePage = () => {
               transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="text-md font-semibold md:text-sm"
             >
-              As a skilled full-stack developer, I am dedicated to turning ideas
+              As a skilled developer, I am dedicated to turning ideas
               into innovative web applications. Explore my latest projects and
-              articles, showcasing my expertise in React.js and web development.
+              articles, showcasing my expertise in designing, development and deployment.
             </motion.p>
 
             <motion.div

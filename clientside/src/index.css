@@ -1,7 +1,41 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@100;200;300;400;500&family=Josefin+Sans:wght@200;300;400;500;600;700&family=Montserrat:wght@200;300;400;500;600;700;800;900&family=Poppins:ital,wght@0,100;0,200;0,300;1,100;1,200;1,300&family=Roboto:ital,wght@0,100;0,300;0,400;0,700;1,500;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Inter:wght@100;200;300;400;500&family=Montserrat:wght@200;300;400;500;600;700;800;900&family=Young+Serif&family=Outfit:wght@100..900&display=swap');
+
+/* MacBook Metallic Gradients */
+.mac-silver {
+  background: linear-gradient(to bottom, #f3f4f6, #d1d5db, #9ca3af);
+}
+.mac-bezel {
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+}
+
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+.font-jakarta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.font-youngserif {
+    font-family: 'Young Serif', serif;
+}
+.font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Baby Red Glows */
+.baby-red-glow {
+    background: radial-gradient(circle, rgba(255, 204, 204, 0.4) 0%, transparent 70%);
+}
+
+/* 3D keys styling */
+.mac-key {
+    background: linear-gradient(145deg, #1f2937, #111827);
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1);
+}
 
 /* 3D perspective containers */
 .perspective-1000 {
@@ -40,4 +74,106 @@
 }
 .animate-glow {
   animation: glow-pulse 2.5s ease-in-out infinite;
+}
+/* Custom Scrollbar for Glass Panels */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+/* Fade-in and Slide-up Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); }
+  to { transform: translateY(0); }
+}
+.animate-in {
+  animation-duration: 0.7s;
+  animation-fill-mode: both;
+}
+.fade-in {
+  animation-name: fadeIn;
+}
+.slide-in-from-bottom-5 {
+  animation-name: slideUp;
+}
+
+/* Glassmorphic Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dark-glass {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* High-Fidelity 3D Shadows and Gradients */
+.laptop-shadow {
+  box-shadow: 
+    0 10px 30px -10px rgba(0,0,0,0.5),
+    0 50px 100px -20px rgba(0,0,0,0.3);
+}
+
+.browser-header {
+  background: linear-gradient(to bottom, #f1f1f1, #e1e1e1);
+  border-bottom: 1px solid #ccc;
+}
+
+.device-screen-inner {
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+}
+
+.framer-3d-container {
+  perspective: 2000px;
+}
+
+.font-instrument {
+  font-family: 'Instrument Serif', serif;
+}
+
+/* Refined 3D Container */
+.threed-perspective {
+  perspective: 2000px;
+}
+.threed-preserve {
+  transform-style: preserve-3d;
+}
+
+/* Glass Detail Card styling */
+.glass-detail-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(194, 142, 117, 0.2);
+}
+
+/* Peach grooved wall pattern */
+.grooved-wall {
+  background: linear-gradient(90deg, transparent 96%, #c28e75 96%, #c28e75 100%);
+  background-size: 80px 100%;
 }

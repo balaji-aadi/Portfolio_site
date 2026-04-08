@@ -38,7 +38,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="py-6 flex justify-center flex-wrap sticky top-0 bg-white z-10">
+    <nav className="py-6 flex justify-center flex-wrap sticky top-0 bg-white z-50">
       {/* This styles are applicable for equal to larger 1024 or less than larger screens */}
       <div
         onClick={() => setNav(!nav)}

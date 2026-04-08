@@ -75,7 +75,7 @@ const AboutPage = () => {
   const stats = [
     { value: "300+", label: "DSA Problems solved" },
     { value: "10+", label: "Live Projects" },
-    { value: "2.5", label: "Years of Experience" },
+    { value: "2.5+", label: "Years of Experience" },
   ];
 
   const containerVariants = {
@@ -97,99 +97,95 @@ const AboutPage = () => {
       <TransitionEffect />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 md:mb-24">
-        {/* Hero Section with 3D and animations */}
-        <section className="w-full pt-6 pb-6 md:pb-8 perspective-1000">
-          <motion.h1
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-black text-center leading-tight flex flex-wrap justify-center gap-x-3 gap-y-2"
-          >
-            {titleWords.map((word, i) => (
-              <motion.span
-                key={i}
-                variants={wordVariants}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className={
-                  word === "Purpose"
-                    ? "bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent inline-block"
-                    : ""
-                }
-              >
-                {word}
-              </motion.span>
-            ))}
-          </motion.h1>
-
-          {/* Profile card with 3D mouse-follow tilt */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, rotateY: -15 }}
-            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mt-6 md:mt-8 max-w-md mx-auto perspective-1000"
-          >
-            <TiltCard className="origin-center">
-              <div
-                style={{ transform: "translateZ(24px)" }}
-                className="rounded-2xl border-2 border-black bg-white p-3 sm:p-4 shadow-[8px_8px_0_0_rgba(0,0,0,1)] hover:shadow-[12px_12px_0_0_rgba(0,0,0,1)] transition-shadow duration-300"
-              >
-                <img
-                  src="/my_image.jpg"
-                  alt="Balaji Aadesh"
-                  className="w-full h-auto rounded-xl object-cover aspect-[3/4]"
-                />
-              </div>
-            </TiltCard>
-          </motion.div>
-        </section>
-
-        {/* Bio + Stats Refactored Layout */}
-        <section className="w-full mt-10 md:mt-14">
-          
-          {/* Biography Section - Centered & Stacked */}
-          <div className="w-full max-w-4xl mx-auto flex flex-col items-center text-center space-y-6 mb-16 px-4">
-             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
+        <motion.h1
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-black text-center leading-tight flex flex-wrap justify-center gap-x-3 gap-y-2"
+        >
+          {titleWords.map((word, i) => (
+            <motion.span
+              key={i}
+              variants={wordVariants}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-6"
+              className={
+                word === "Purpose"
+                  ? "bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent inline-block"
+                  : ""
+              }
             >
-              <h2 className="text-sm font-bold uppercase tracking-widest text-black/70">
-                Biography
-              </h2>
-              
-              {/* Text content aligned left/justify for readability, but container is centered */}
-              <div className="text-base sm:text-lg text-black/90 leading-relaxed font-medium text-left md:text-justify max-w-3xl mx-auto space-y-4">
-                <p>
-                  Hi, I'm Balaji Aadesh, a web developer passionate about creating
-                  beautiful, functional, and user-centered digital experiences. With{" "}
-                  <strong className="text-black">2.5 years</strong> of experience, I
-                  continuously seek innovative ways to bring my clients' visions to
-                  life.
-                </p>
-                <p>
-                  Adaptable full-stack developer with a strong track record of
-                  creating efficient, scalable web applications—with{" "}
-                  <strong className="text-black">10+ projects live</strong>. Proficient
-                  in Node and Express.js, with a deep understanding of CRUD and
-                  microservices architecture. Skilled at implementing secure
-                  authentication and authorization, ensuring data integrity and
-                  protection.
-                </p>
-                <p>
-                  When I'm working on a website or other digital product, I work to
-                  my full potential for excellence and user-centered thinking for
-                  every project. I look forward to bringing my skills and passion to
-                  your next project.
-                </p>
-              </div>
+              {word}
+            </motion.span>
+          ))}
+        </motion.h1>
+        <div className="flex">
+          {/* Hero Section with 3D and animations */}
+          <section className="w-full pt-6 pb-6 md:pb-8 perspective-1000">
+            {/* Profile card with 3D mouse-follow tilt */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, rotateY: -15 }}
+              animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="relative mt-6 md:mt-8 max-w-md mx-auto perspective-1000"
+            >
+              <TiltCard className="origin-center">
+                <div
+                  style={{ transform: "translateZ(24px)" }}
+                  className="rounded-2xl border-2 border-black bg-white p-3 sm:p-4 shadow-[8px_8px_0_0_rgba(0,0,0,1)] hover:shadow-[12px_12px_0_0_rgba(0,0,0,1)] transition-shadow duration-300"
+                >
+                  <img
+                    src="/my_image.jpg"
+                    alt="Balaji Aadesh"
+                    className="w-full h-auto rounded-xl object-cover aspect-[3/4]"
+                  />
+                </div>
+              </TiltCard>
             </motion.div>
-          </div>
+          </section>
 
-          {/* Stats Section - Horizontal Row (Grid of 3) relative to main content */}
+          {/* Bio */}
+          <section className="w-full mt-10 md:mt-14">
+            {/* Biography Section - Redesigned */}
+            <div className="w-full max-w-5xl mx-auto px-4 mb-20 md:mb-28 perspective-1000">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="relative rounded-2xl md:rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 sm:p-10 md:p-14 overflow-hidden"
+              >
+                {/* Decorative top badge */}
+                <div className="mb-8 inline-flex items-center space-x-3 bg-white px-5 py-2.5 rounded-full border border-black/5 shadow-sm">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-black/80">
+                    Biography
+                  </span>
+                </div>
+
+                <div className="text-black/80 max-w-none space-y-6 md:space-y-8 font-medium leading-relaxed">
+                  <p className="text-xl sm:text-2xl md:text-3xl lg:text-[32px] font-bold leading-[1.4] text-black">
+                    Hey, I’m a Developer with <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">2.5+ years of experience</span> building scalable and high-performance web applications. I specialize in designing efficient backend systems using Node.js and Express, along with creating responsive, optimized frontends using React.
+                  </p>
+                  <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full my-6"></div>
+                  <p className="text-base sm:text-lg md:text-xl leading-relaxed">
+                    I’ve contributed to <strong className="text-black group relative inline-block"><span className="relative z-10">10+ production-level projects</span><span className="absolute bottom-1 left-0 w-full h-3 bg-yellow-300/60 -z-10 transform -rotate-1 rounded"></span></strong>, including business management and employee self-service platforms, where I focused on performance optimization, clean architecture, and seamless user experience. My work includes implementing secure authentication systems, designing RESTful APIs, and improving application performance using techniques like code splitting and memoization.
+                  </p>
+                  <p className="text-base sm:text-lg md:text-xl leading-relaxed">
+                    I enjoy solving real-world problems through technology and continuously improving my skills in system design, scalability, and modern web architecture. My goal is to build impactful products and grow as a strong engineer in a product-based environment.
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          </section>
+        </div>
+
+        {/* Stats Section - Horizontal Row (Grid of 3) relative to main content */}
+        <section>
           <div className="w-full max-w-6xl mx-auto px-4 perspective-1000">
-             <div className="grid grid-cols-3 lg:grid-cols-2 md:grid-cols-1 gap-8 lg:gap-6 md:gap-4">
+            <div className="grid grid-cols-3 lg:grid-cols-2 md:grid-cols-1 gap-8 lg:gap-6 md:gap-4">
               {stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
