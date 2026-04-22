@@ -77,7 +77,7 @@ const Experience = () => {
             time="Oct 2023 – Mar 2026"
             address="Bilaspur, Chhattisgarh"
             tasks={[
-              "Developed and maintained 10+ production-grade web applications, including business management and employee self-service platforms.",
+              "Developed and maintained 10+ production-grade web applications, including business management, CRM, ERP and employee self-service platforms.",
               "Built scalable REST APIs using Node.js and Express, ensuring secure and efficient data handling.",
               "Designed and optimized frontend applications using React, improving performance with techniques like code splitting and memoization.",
               "Implemented state management using Redux Toolkit and Redux Persist, enhancing application stability and user experience.",

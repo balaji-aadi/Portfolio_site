@@ -134,7 +134,8 @@ const AboutPage = () => {
                   className="rounded-2xl border-2 border-black bg-white p-3 sm:p-4 shadow-[8px_8px_0_0_rgba(0,0,0,1)] hover:shadow-[12px_12px_0_0_rgba(0,0,0,1)] transition-shadow duration-300"
                 >
                   <img
-                    src="/my_image.jpg"
+                    // src="/my_image.jpg"
+                    src="/my_image.png"
                     alt="Balaji Aadesh"
                     className="w-full h-auto rounded-xl object-cover aspect-[3/4]"
                   />

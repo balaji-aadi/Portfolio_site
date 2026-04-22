@@ -16,7 +16,7 @@ const HomePage = () => {
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full lg:hidden md:inline-block md:w-[1/2]"
+            className="w-full lg:hidden md:inline-block md:w-[1/2] mt-[-7rem]"
           >
             <img src="/bg.png" alt="loading..." className="w-full h-auto" />
           </motion.div>
