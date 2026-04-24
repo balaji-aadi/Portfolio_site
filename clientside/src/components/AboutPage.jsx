@@ -97,11 +97,12 @@ const AboutPage = () => {
       <TransitionEffect />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 md:mb-24">
+        {/* PAGE TITLE */}
         <motion.h1
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-black text-center leading-tight flex flex-wrap justify-center gap-x-3 gap-y-2"
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-black text-center leading-tight flex flex-wrap justify-center gap-x-3 gap-y-2 mt-12 md:mt-20"
         >
           {titleWords.map((word, i) => (
             <motion.span
@@ -118,42 +119,17 @@ const AboutPage = () => {
             </motion.span>
           ))}
         </motion.h1>
-        <div className="flex">
-          {/* Hero Section with 3D and animations */}
-          <section className="w-full pt-6 pb-6 md:pb-8 perspective-1000">
-            {/* Profile card with 3D mouse-follow tilt */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, rotateY: -15 }}
-              animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mt-6 md:mt-8 max-w-md mx-auto perspective-1000"
-            >
-              <TiltCard className="origin-center">
-                <div
-                  style={{ transform: "translateZ(24px)" }}
-                  className="rounded-2xl border-2 border-black bg-white p-3 sm:p-4 shadow-[8px_8px_0_0_rgba(0,0,0,1)] hover:shadow-[12px_12px_0_0_rgba(0,0,0,1)] transition-shadow duration-300"
-                >
-                  <img
-                    // src="/my_image.jpg"
-                    src="/my_image.png"
-                    alt="Balaji Aadesh"
-                    className="w-full h-auto rounded-xl object-cover aspect-[3/4]"
-                  />
-                </div>
-              </TiltCard>
-            </motion.div>
-          </section>
 
-          {/* Bio */}
-          <section className="w-full mt-10 md:mt-14">
-            {/* Biography Section - Redesigned */}
-            <div className="w-full max-w-5xl mx-auto px-4 mb-20 md:mb-28 perspective-1000">
-              <motion.div
+        {/* HERO GRID: BIO & IMAGE */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start w-full mt-16 md:mt-24">
+          {/* Left: Biography Card */}
+          <div className="lg:col-span-7 order-2 lg:order-1">
+            <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="relative rounded-2xl md:rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 sm:p-10 md:p-14 overflow-hidden"
+                className="relative rounded-2xl md:rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 md:p-10 lg:p-12 overflow-y-auto max-h-[80vh] md:max-h-none no-scrollbar"
               >
                 {/* Decorative top badge */}
                 <div className="mb-8 inline-flex items-center space-x-3 bg-white px-5 py-2.5 rounded-full border border-black/5 shadow-sm">
@@ -167,7 +143,7 @@ const AboutPage = () => {
                 </div>
 
                 <div className="text-black/80 max-w-none space-y-6 md:space-y-8 font-medium leading-relaxed">
-                  <p className="text-xl sm:text-2xl md:text-3xl lg:text-[32px] font-bold leading-[1.4] text-black">
+                  <p className="text-xl md:text-2xl lg:text-3xl font-bold leading-snug text-black">
                     Hey, I’m a Developer with <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">2.5+ years of experience</span> building scalable and high-performance web applications. I specialize in designing efficient backend systems using Node.js and Express, along with creating responsive, optimized frontends using React.
                   </p>
                   <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full my-6"></div>
@@ -179,44 +155,57 @@ const AboutPage = () => {
                   </p>
                 </div>
               </motion.div>
-            </div>
-          </section>
+          </div>
+
+          {/* Right: Profile Image Section */}
+          <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+            <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full max-w-sm lg:max-w-md"
+            >
+                <TiltCard className="origin-center">
+                <div
+                    style={{ transform: "translateZ(24px)" }}
+                    className="rounded-2xl border-2 border-black bg-white p-3 shadow-[8px_8px_0_0_rgba(0,0,0,1)] hover:shadow-[12px_12px_0_0_rgba(0,0,0,1)] transition-all duration-300"
+                >
+                    <img
+                    src="/my_image.png"
+                    alt="Balaji Aadesh"
+                    className="w-full h-auto rounded-xl object-cover aspect-[3/4]"
+                    />
+                </div>
+                </TiltCard>
+            </motion.div>
+          </div>
         </div>
 
-        {/* Stats Section - Horizontal Row (Grid of 3) relative to main content */}
-        <section>
+        {/* STATS SECTION */}
+        <section className="w-full mt-24 md:mt-32">
           <div className="w-full max-w-6xl mx-auto px-4 perspective-1000">
-            <div className="grid grid-cols-3 lg:grid-cols-2 md:grid-cols-1 gap-8 lg:gap-6 md:gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
               {stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
                   initial={{ opacity: 0, y: 24, rotateX: 20 }}
                   whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
-                  transition={{
-                    duration: 0.5,
-                    delay: i * 0.1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{
-                    scale: 1.03,
-                    rotateY: 4,
-                    rotateX: 2,
-                    transition: { duration: 0.2 },
-                  }}
+                  transition={{ duration: 0.5, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ scale: 1.05, rotateY: 4, rotateX: 2 }}
                   style={{ transformStyle: "preserve-3d" }}
-                  className="rounded-2xl border-2 border-black bg-white p-6 sm:p-8 shadow-[6px_6px_0_0_rgba(0,0,0,1)] hover:shadow-[10px_10px_0_0_rgba(0,0,0,1)] transition-shadow flex flex-col items-center justify-center text-center backface-hidden"
+                  className="rounded-2xl border-2 border-black bg-white p-8 md:p-10 shadow-[8px_8px_0_0_rgba(0,0,0,1)] hover:shadow-[12px_12px_0_0_rgba(0,0,0,1)] transition-all flex flex-col items-center justify-center text-center backface-hidden"
                 >
                   <motion.span
                     initial={{ scale: 0.5, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 + i * 0.1, type: "spring", stiffness: 120 }}
-                    className="block text-5xl sm:text-6xl font-bold text-black mb-2"
+                    className="block text-5xl sm:text-6xl md:text-7xl font-bold text-black mb-3"
                   >
                     {stat.value}
                   </motion.span>
-                  <span className="text-sm sm:text-base font-medium text-black/75 capitalize">
+                  <span className="text-sm sm:text-base font-bold text-black/60 uppercase tracking-widest">
                     {stat.label}
                   </span>
                 </motion.div>
@@ -225,27 +214,24 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* Skills Section */}
-        <section className="w-full mt-12 md:mt-16">
+        {/* SKILLS SECTION */}
+        <section className="w-full mt-32 md:mt-48">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-center mb-8 md:mb-10"
+            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-16 md:mb-24"
           >
-            Skills I Have
+            Skills & Expertise
           </motion.h2>
 
-          <div className="mb-10">
-            <h3 className="text-lg font-semibold uppercase tracking-wider text-black/70 text-center mb-6">
-              Tech Stack
-            </h3>
-            <div className="grid grid-cols-3 gap-4 sm:gap-5 md:gap-6 place-items-center max-w-3xl mx-auto w-full">
+          <div className="mb-20">
+            <h3 className="text-sm font-black uppercase tracking-[0.6em] text-neutral-300 text-center mb-12">Tech Stack</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-10 place-items-center max-w-6xl mx-auto w-full">
               {techSkills.map((data, i) => (
                 <motion.div
                   key={data.id}
-                  initial={{ opacity: 0, scale: 0.6 }}
+                  initial={{ opacity: 0, scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05, type: "spring", stiffness: 100 }}
@@ -256,30 +242,22 @@ const AboutPage = () => {
             </div>
           </div>
 
-          {/* Deployment pills with 3D pop and stagger */}
           <div>
-            <h3 className="text-lg font-semibold uppercase tracking-wider text-black/70 text-center mb-6">
-              Deployment & DevOps
-            </h3>
+            <h3 className="text-sm font-black uppercase tracking-[0.6em] text-neutral-300 text-center mb-12">Infrastructure & DevOps</h3>
             <motion.div
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 w-full max-w-4xl mx-auto"
+              className="flex flex-wrap justify-center items-center gap-4 md:gap-6 w-full max-w-4xl mx-auto"
             >
               {deploymentSkills.map((name, i) => (
                 <motion.span
                   key={name}
                   variants={wordVariants}
                   transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                  whileHover={{
-                    scale: 1.08,
-                    y: -4,
-                    boxShadow: "0 12px 24px -8px rgba(99, 102, 241, 0.4)",
-                    transition: { duration: 0.2 },
-                  }}
-                  className="inline-flex items-center px-3 py-2 sm:px-4 sm:py-2.5 rounded-full text-sm sm:text-base font-medium bg-gradient-to-r from-slate-100 to-slate-200 border-2 border-black/10 text-black shadow-sm cursor-default whitespace-nowrap"
+                  whileHover={{ scale: 1.1, y: -4, boxShadow: "0 10px 20px rgba(0,0,0,0.1)" }}
+                  className="inline-flex items-center px-6 py-3 rounded-full text-sm md:text-base font-bold bg-white border-2 border-black text-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:shadow-[6px_6px_0_0_rgba(0,0,0,1)] transition-all cursor-default whitespace-nowrap"
                 >
                   {name}
                 </motion.span>
@@ -288,26 +266,26 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* Experience Section */}
-        <section className="w-full mt-12 md:mt-16">
+        {/* EXPERIENCE SECTION */}
+        <section className="w-full mt-32 md:mt-48">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-center mb-8 md:mb-10"
+            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-16 md:mb-24"
           >
             Experience
           </motion.h2>
           <Experience />
         </section>
 
-        {/* Education Section */}
-        <section className="w-full mt-12 md:mt-16">
+        {/* EDUCATION SECTION */}
+        <section className="w-full mt-32 md:mt-48">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-center mb-8 md:mb-10"
+            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-16 md:mb-24"
           >
             Education
           </motion.h2>

@@ -21,25 +21,26 @@ const Details = ({
       whileHover={{ x: 8 }}
       className="my-6 first:mt-0 last:mb-0 w-full flex flex-col items-start justify-between"
     >
-      <div className="rounded-xl p-6 border-2 border-black/5 bg-white/50 hover:border-black/15 hover:shadow-[6px_6px_0_0_rgba(0,0,0,0.08)] transition-all duration-300">
-        <h3 className="capitalize font-bold text-2xl sm:font-semibold mb-4">
+      <div className="rounded-xl p-6 border-2 border-black/5 bg-white shadow-sm hover:shadow-md transition-all duration-300 w-full">
+        <h3 className="capitalize font-bold text-xl md:text-2xl mb-2">
           {position}&nbsp;{" "}
           <Link
             to={companyLink}
             target="_blank"
-            download={true}
-            className="text-purple-600 capitalize sm:text-lg"
+            className="text-purple-600 hover:text-purple-700 transition-colors block md:inline mt-1 md:mt-0"
           >
             @{company}
           </Link>
         </h3>
-        <span className="capitalize font-bold text-black/75 sm:text-sm ">
-          {time} | {address}
-        </span>
+        <div className="flex flex-col md:flex-row md:items-center gap-2 mb-4 text-sm font-bold text-black/60">
+          <span>{time}</span>
+          <span className="hidden md:block">|</span>
+          <span>{address}</span>
+        </div>
 
-        <ul className="list-disc leading-relaxed mt-4 space-y-2 text-black font-medium sm:text-sm ml-4  pl-4">
+        <ul className="list-disc leading-relaxed space-y-3 text-gray-700 font-medium text-sm md:text-base ml-4 pl-2">
           {tasks.map((task, i) => (
-            <li key={i} className="pl-1 text-black/80">{task}</li>
+            <li key={i} className="pl-1">{task}</li>
           ))}
         </ul>
         {techStack && (
@@ -64,11 +65,10 @@ const Experience = () => {
     <div className="my-8 md:my-10">
       <div ref={ref} className="w-full max-w-3xl mx-auto relative flex flex-col gap-8">
         <motion.div
-          style={{ scaleY: scrollYProgress }}
-          className="absolute left-0 top-3 w-[2px] h-full bg-black origin-top sm:left-4"
+          className="absolute left-0 top-3 w-[2px] h-full bg-black origin-top md:left-4"
         />
 
-        <ul className="w-full flex flex-col items-start justify-between sm:ml-6 ml-5">
+        <ul className="w-full flex flex-col items-start justify-between ml-4 md:ml-8">
           <Details
             index={0}
             position="Software Developer"
@@ -88,7 +88,7 @@ const Experience = () => {
           />
         </ul>
 
-        <ul className="w-full flex flex-col items-start justify-between sm:ml-6 ml-5">
+        <ul className="w-full flex flex-col items-start justify-between ml-4 md:ml-8">
           <Details
             index={1}
             position="Intern"

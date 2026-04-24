@@ -11,11 +11,11 @@ const Details = ({ education, time, title, info, index = 0 }) => {
       className="my-4 first:mt-0 last:mb-0 w-full flex flex-col items-start justify-between"
     >
       <div className="rounded-xl p-5 border-2 border-black/5 bg-white/50 hover:border-black/15 hover:shadow-[4px_4px_0_0_rgba(0,0,0,0.06)] transition-all duration-300">
-        <h3 className="capitalize font-bold 2xl:text-2xl sm:lg">{education}</h3>
-        <span className="capitalize font-medium text-black/75 sm:text-sm">
+        <h3 className="capitalize font-bold text-lg md:text-2xl">{education}</h3>
+        <span className="capitalize font-medium text-black/75 text-sm">
           {time} | {title}
         </span>
-        <p className="w-full text-black font-medium sm:text-md">{info}</p>
+        <p className="w-full text-black font-medium mt-2">{info}</p>
       </div>
     </motion.li>
   );
@@ -33,10 +33,10 @@ const Education = () => {
       <div ref={ref} className="w-full max-w-3xl mx-auto relative">
         <motion.div
           style={{ scaleY: scrollYProgress }}
-          className="absolute left-0 top-2 w-[2px] h-full bg-black origin-top sm:left-4"
+          className="absolute left-0 top-2 w-[2px] h-full bg-black origin-top md:left-4"
         />
 
-        <ul className="w-full flex flex-col items-start justify-between sm:ml-6 ml-5">
+        <ul className="w-full flex flex-col items-start justify-between ml-4 md:ml-8">
           <Details
             index={0}
             education="Bachelor of Technology in Computer Science"

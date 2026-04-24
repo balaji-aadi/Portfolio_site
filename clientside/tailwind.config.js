@@ -11,25 +11,13 @@ module.exports = {
         "spin-slow": "spin 8s linear infinite",
       },
     },
-    screens: {
-      "2xl": { max: "2500px" },
-      // => @media(max-width : 1535px);
-
-      xl: { max: "1535px" },
-      // => @media(max-width : 1279px);
-
-      lg: { max: "1024px" },
-      // => @media(max-width : 1024px);
-
-      md: { max: "767px" },
-      // => @media(max-width : 767px);
-
-      sm: { max: "639px" },
-      // => @media(max-width : 639px);
-
-      xs: { max: "480px" },
-      //  => @media(max-width : 480px);
-    },
+      screens: {
+        'sm': '640px',
+        'md': '768px',
+        'lg': '1024px',
+        'xl': '1280px',
+        '2xl': '1536px',
+      },
   },
   plugins: [],
 };

@@ -94,10 +94,25 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
                 {/* Media Board */}
                 <div className="w-full lg:w-1/2 flex flex-col gap-4">
                     {Array.isArray(item.media) ? (
-                        <div className={`grid ${item.media.length > 1 ? "grid-cols-2" : "grid-cols-1"} gap-4 w-full`}>
-                            {item.media.map((m, mIdx) => (
-                                <RenderMedia key={mIdx} src={m} className="aspect-video" />
-                            ))}
+                        <div className="relative group/media">
+                            <div 
+                                className="flex gap-4 w-full overflow-x-auto pb-4 no-scrollbar snap-x"
+                                onScroll={(e) => {
+                                    const { scrollLeft, scrollWidth, clientWidth } = e.currentTarget;
+                                    const index = Math.round((scrollLeft / (scrollWidth - clientWidth)) * (item.media.length - 1));
+                                    const indicator = document.getElementById(`media-indicator-${idx}-${item.title}`);
+                                    if (indicator) indicator.innerText = `${index + 1} / ${item.media.length}`;
+                                }}
+                            >
+                                {item.media.map((m, mIdx) => (
+                                    <RenderMedia key={mIdx} src={m} className="min-w-[280px] md:min-w-[400px] aspect-video snap-start" />
+                                ))}
+                            </div>
+                            <div className="flex justify-start mt-2">
+                                <span id={`media-indicator-${idx}-${item.title}`} className="text-[10px] font-black tracking-widest text-rose-500 bg-rose-50 px-3 py-1 rounded-full uppercase">
+                                    1 / {item.media.length}
+                                </span>
+                            </div>
                         </div>
                     ) : (
                         <RenderMedia src={item.media} className="aspect-video" />
@@ -138,13 +153,13 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
         <div className="w-full max-w-[1400px] px-4 md:px-6">
             <div className="bg-white/40 backdrop-blur-[60px] rounded-xl md:rounded-[2.5rem] border border-black/5 overflow-hidden flex flex-col shadow-2xl h-[92vh] md:h-[88vh] max-h-[1000px] my-4">
                 {/* Header Nav */}
-                <div className="flex justify-between items-center p-4 md:p-6 border-b border-black/5 backdrop-blur-3xl bg-white/95 shrink-0 z-10">
-                    <div className="flex gap-2 md:gap-4">
-                        <button onClick={onPrev} className="p-3 md:p-4 bg-black/5 hover:bg-black/10 rounded-full transition-all text-gray-800"><MdChevronLeft size={24} /></button>
-                        <button onClick={onNext} className="p-3 md:p-4 bg-black/5 hover:bg-black/10 rounded-full transition-all text-gray-800"><MdChevronRight size={24} /></button>
+                <div className="flex justify-between items-center p-3 md:p-6 border-b border-black/5 backdrop-blur-3xl bg-white/95 shrink-0 z-10">
+                    <div className="flex gap-2">
+                        <button onClick={onPrev} className="p-2 md:p-3 bg-black/5 hover:bg-black/10 rounded-full transition-all text-gray-800"><MdChevronLeft size={20} /></button>
+                        <button onClick={onNext} className="p-2 md:p-3 bg-black/5 hover:bg-black/10 rounded-full transition-all text-gray-800"><MdChevronRight size={20} /></button>
                     </div>
-                    <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.5em] md:tracking-[0.8em] text-neutral-400 font-inter truncate px-2">{project.title}</span>
-                    <button onClick={onClose} className="p-3 md:p-4 bg-black text-white hover:bg-gray-800 rounded-full transition-all shadow-lg"><MdClose size={24} /></button>
+                    <span className="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-400 font-inter truncate px-4 hidden sm:block">{project.title}</span>
+                    <button onClick={onClose} className="p-2 md:p-3 bg-black text-white hover:bg-gray-800 rounded-full transition-all shadow-lg"><MdClose size={20} /></button>
                 </div>
 
                 {/* SCROLLABLE CASE STUDY */}
@@ -155,10 +170,10 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
                     <div className="max-w-[1300px] w-full pb-12">
                         
                         {/* ⚖️ TWO-SIDED HEADER SYNC ⚖️ */}
-                        <div className="mb-10 text-left space-y-12 md:space-y-16">
-                            <h1 className="text-4xl md:text-[6.5rem] xl:text-[7.5rem] font-inter font-black leading-tight md:leading-[0.8] text-gray-950 antialiased tracking-tighter uppercase">{project.title}</h1>
+                        <div className="mb-10 text-left space-y-8 md:space-y-16">
+                            <h1 className="text-3xl md:text-5xl lg:text-7xl xl:text-8xl font-inter font-black leading-tight text-gray-950 antialiased tracking-tighter uppercase">{project.title}</h1>
                             
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-24 items-start">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24 items-start">
                                 {/* LEFT META */}
                                 <div className="space-y-4 md:space-y-8">
                                     <p className="text-[10px] font-black tracking-[0.8em] uppercase text-neutral-300 font-inter">Global Objective</p>
@@ -289,24 +304,24 @@ const ModernProjectsView = () => {
               transition={{ duration: 0.5 }}
               className="w-full flex flex-col items-center overflow-x-hidden"
           >
-              <div className="w-full max-w-7xl text-center z-20 relative  px-4 ">
-                  <h1 className="text-3xl sm:text-6xl mb-[1rem] md:text-[5.5rem] font-inter font-black leading-[1.1] md:leading-[0.9] text-gray-950 antialiased tracking-tight uppercase">
-                      Software Engineer | <br className="hidden md:block"/> Scalable Systems 
+              <div className="w-full max-w-7xl text-center z-20 relative px-4">
+                  <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-inter font-black leading-tight text-gray-950 antialiased tracking-tight uppercase mb-4 pt-4 lg:whitespace-nowrap">
+                      Software Engineer | Scalable Systems 
                   </h1>
-                  <div className="flex flex-col items-center mb-8">
+                  <div className="flex flex-col items-center mb-12">
                       <div className="w-20 md:w-32 h-[1px] bg-black/10"></div>
-                      <p className="text-gray-500 text-[8px] md:text-xs font-black tracking-[0.3em] md:tracking-widest py-6 md:py-8 uppercase font-inter">
+                      <p className="text-gray-500 text-[10px] md:text-sm font-black tracking-widest py-6 uppercase font-inter">
                           👉 Shipping scalable, production-ready applications since 2021
                       </p>
                       <div className="w-20 md:w-32 h-[1px] bg-black/10"></div>
                   </div>
               </div>
 
-              <div className="relative z-10 w-full max-w-[1450px] px-4 md:px-12 flex flex-col xl:flex-row gap-8 xl:gap-16 items-start xl:items-start min-h-[60vh]">
+              <div className="relative z-10 w-full max-w-[1450px] px-4 md:px-8 lg:px-12 flex flex-col lg:flex-row gap-12 items-center lg:items-start min-h-[60vh]">
                   {/* LEFT: Project Board */}
-                  <div className="w-full xl:w-[46%] flex items-center justify-center relative py-4 order-2 xl:order-1">
-                      <div className="relative w-full aspect-[16/11] max-w-[600px] xl:max-w-none">
-                          <div className="absolute top-0 left-0 right-0 bottom-0 bg-white shadow-[0_40px_90px_rgba(0,0,0,0.06)] border border-black/5 rounded-xl p-3 md:p-4 overflow-hidden">
+                  <div className="w-full lg:w-1/2 flex items-center justify-center relative py-4">
+                      <div className="relative w-full aspect-video lg:aspect-[16/11] max-w-2xl lg:max-w-none">
+                          <div className="absolute inset-0 bg-white shadow-2xl border border-black/5 rounded-xl p-2 md:p-4 overflow-hidden">
                               <div className="w-full h-full bg-[#0a0a0c] overflow-hidden relative shadow-inner rounded-lg">
                                   <RenderRegistyMedia src={activeProject.media} />
                               </div>
@@ -315,20 +330,20 @@ const ModernProjectsView = () => {
                   </div>
 
                   {/* RIGHT: Selection Matrix */}
-                  <div className="w-full xl:w-[54%] flex items-center justify-center relative order-1 xl:order-2">
-                      <div className="w-full bg-white/40 backdrop-blur-[60px] rounded-xl border border-black/5 overflow-hidden flex flex-col shadow-2xl h-auto md:h-[80vh] max-h-[850px]">
-                          <div className="relative pt-12 md:pt-18 px-6 md:px-16 flex flex-col overflow-hidden h-[70vh]">
-                              <h2 className="text-gray-400 text-[8px] font-black mb-6 md:mb-10 tracking-[0.8em] uppercase font-inter text-left">Technical Matrix Ref.</h2>
-                              <div className="flex-1 overflow-y-auto space-y-6 md:space-y-10 pr-2 md:pr-4 custom-scrollbar pb-12 md:pb-24">
+                  <div className="w-full lg:w-1/2 flex items-center justify-center relative">
+                      <div className="w-full bg-white/40 backdrop-blur-3xl rounded-2xl border border-black/5 overflow-hidden flex flex-col shadow-xl">
+                          <div className="relative py-8 md:py-12 px-6 md:px-12 flex flex-col h-[60vh] md:h-[75vh] lg:h-[85vh]">
+                              <h2 className="text-gray-400 text-[10px] font-black mb-8 tracking-[0.6em] uppercase font-inter text-left">Technical Matrix Ref.</h2>
+                              <div className="flex-1 overflow-y-auto space-y-8 pr-2 no-scrollbar pb-12">
                                   {modernProjects.map((proj) => (
                                       <div 
                                           key={proj.id}
-                                          className={`group cursor-pointer transition-all duration-300 relative text-left py-1 md:py-1.5 ${selectedId === proj.id ? "opacity-100 translate-x-2 md:translate-x-4" : "opacity-15 hover:opacity-100 translate-x-0"}`}
+                                          className={`group cursor-pointer transition-all duration-300 relative text-left ${selectedId === proj.id ? "opacity-100 translate-x-4" : "opacity-30 hover:opacity-100 translate-x-0"}`}
                                           onMouseEnter={() => !isSelectionLocked && setSelectedId(proj.id)}
                                           onClick={() => selectAndOpen(proj.id)}
                                       >
-                                          <h2 className="text-gray-900 text-3xl sm:text-5xl md:text-[4rem] font-inter font-black leading-[1.1] md:leading-[0.85] antialiased group-hover:text-rose-600 transition-colors uppercase tracking-tight">{proj.title}</h2>
-                                          <p className="text-gray-500 text-[8px] md:text-[9px] tracking-[0.3em] md:tracking-[0.5em] font-black mt-2 uppercase font-inter border-t border-black/5 pt-2 inline-block">{proj.tags}</p>
+                                          <h2 className="text-gray-900 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-inter font-black leading-tight antialiased group-hover:text-rose-600 transition-colors uppercase tracking-tight">{proj.title}</h2>
+                                          <p className="text-gray-500 text-[10px] tracking-widest font-black mt-2 uppercase font-inter border-t border-black/5 pt-2 inline-block">{proj.tags}</p>
                                       </div>
                                   ))}
                               </div>

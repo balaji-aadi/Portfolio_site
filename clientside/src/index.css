@@ -177,3 +177,20 @@
   background: linear-gradient(90deg, transparent 96%, #c28e75 96%, #c28e75 100%);
   background-size: 80px 100%;
 }
+/* Strong Bulb Glow Animation */
+@keyframes bulb-glow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 161, 22, 0.3)); }
+  50% { filter: drop-shadow(0 0 45px rgba(255, 161, 22, 1)); }
+}
+.animate-bulb-glow {
+  animation: bulb-glow 2s ease-in-out infinite;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -17,7 +17,7 @@ import ScrollToTop from './components/ScrollToTop'
 
 const App = () => {
   return (
-    <div className='bg-white px-4 font-Montserrat'>
+    <div className='bg-white font-Montserrat min-h-screen'>
       <TransitionEffect />
       <BrowserRouter>
         <ScrollToTop />
