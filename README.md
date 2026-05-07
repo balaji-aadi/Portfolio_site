@@ -1,21 +1,73 @@
-### Hi there 👋, my name is Balaji aadesh
-#### A skilled full-stack developer
-![A skilled full-stack developer](https://i.ibb.co/2yDw3q4/portfolio.png)
+<div align="center">
 
-A web developer passionate about creating beautiful, functional, and user-centered digital experiences. As a fresher, I always seek new and innovative ways to bring my clients' visions to life.
-Adaptable back-end developer with a strong track record of creating efficient, scalable web applications. Proficient in Node and Express Js, with a deep understanding of CRUD and microservices architecture. Skilled at implementing secure authentication and authorization mechanisms, ensuring data integrity and protection.
+# Hi there! I'm Balaji Aadesh 👋
+### 🚀 Full-Stack Developer | Architect | Innovator
 
-Skills: Html / Css / Javascript / ReactJs / Redux / Redux Toolkit / NodeJs / ExpressJs / MongoDB / MySql / TailwindCss
+![Hero Banner](https://raw.githubusercontent.com/balaji-aadi/Portfolio_site/main/assets/portfolio_hero_banner.png)
 
-- 📫 How to reach me:  balajiaadi2000@gmail.com 
-- ⚡ Fun fact: I am a Best Coder 
+---
 
+<p align="center">
+  <a href="https://github.com/balaji-aadi">
+    <img src="https://img.shields.io/github/followers/balaji-aadi?label=Follow&style=social" alt="GitHub Followers">
+  </a>
+  <a href="https://linkedin.com/in/balajiaadi2000/">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat&logo=linkedin" alt="LinkedIn">
+  </a>
+  <a href="mailto:balajiaadi2000@gmail.com">
+    <img src="https://img.shields.io/badge/Email-Contact-red?style=flat&logo=gmail" alt="Email">
+  </a>
+</p>
 
-[<img src='https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/github.svg' alt='github' height='40'>](https://github.com/balaji-aadi)  [<img src='https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/linkedin.svg' alt='linkedin' height='40'>](https://www.linkedin.com/in/balajiaadi2000/)  [<img src='https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/icloud.svg' alt='website' height='40'>](https://balajiaadi-portfolio.netlify.app/about)  
+</div>
 
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=balaji-aadi)](https://github.com/anuraghazra/github-readme-stats)
+## 💫 About Me
 
-![GitHub metrics](https://metrics.lecoq.io/balaji-aadi)  
+I am a passionate **Full-Stack Developer** dedicated to building beautiful, functional, and user-centric digital experiences. As a forward-thinking developer, I specialize in creating efficient, scalable web applications with a focus on robust back-end architecture and intuitive front-end design.
 
-![GitHub streak stats](https://streak-stats.demolab.com/?user=balaji-aadi)  
+- 🔭 Currently working on **Next-Gen Portfolio & Momentum App**
+- 🌱 Exploring **Microservices Architecture & Cloud Deployment**
+- ⚡ Fun fact: **I believe code is poetry in motion.**
 
+---
+
+## 🛠️ Tech Stack
+
+<div align="center">
+
+| Frontend | Backend | Database | Tools |
+| :--- | :--- | :--- | :--- |
+| ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) | ![NodeJS](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white) | ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white) | ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white) |
+| ![Redux](https://img.shields.io/badge/Redux-593D88?style=for-the-badge&logo=redux&logoColor=white) | ![Express](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express&logoColor=white) | ![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white) | ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white) |
+
+</div>
+
+---
+
+## 📊 My GitHub Stats
+
+<div align="center">
+
+![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=balaji-aadi&layout=compact&theme=vision-friendly-dark)
+
+![GitHub Streak](https://streak-stats.demolab.com/?user=balaji-aadi&theme=tokyonight)
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=balaji-aadi&show_icons=true&theme=dracula&count_private=true)
+
+</div>
+
+---
+
+## 📞 Get In Touch
+
+<div align="center">
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/balajiaadi2000/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-FF5722?style=for-the-badge&logo=google-chrome&logoColor=white)](https://balajiaadi-portfolio.netlify.app/about)
+[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:balajiaadi2000@gmail.com)
+
+</div>
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=footer" />
+</p>
