@@ -14,5 +14,25 @@ export const galleryList = [
     "isPrivate": false,
     "category": "Experience",
     "date": "2023-05-01"
-  }
+  },
+  {
+    "id": "img-2",
+    "title": "Nable Office",
+    "src": "gallery/office1.jpeg",
+    "isPrivate": false, 
+    "category": "Workplace Media",
+  },
+  {
+    "id": "img-3",
+    "title": "Nable Office",
+    "src": "gallery/office2.jpeg",
+    "isPrivate": false,
+    "category": "Workplace Media",
+  }, {
+    "id": "img-4",
+    "title": "Nable Office",
+    "src": "gallery/office3.jpeg",
+    "isPrivate": true,
+    "category": "Workplace Media",
+  },
 ];
