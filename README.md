@@ -3,7 +3,7 @@
 # Hi there! I'm Balaji Aadesh 👋
 ### 🚀 Full-Stack Developer | Architect | Innovator
 
-![Hero Banner](https://raw.githubusercontent.com/balaji-aadi/Portfolio_site/main/assets/portfolio_hero_banner.png)
+![Hero Banner](clientside/public/hero-banner.png)
 
 ---
 
@@ -48,11 +48,11 @@ I am a passionate **Full-Stack Developer** dedicated to building beautiful, func
 
 <div align="center">
 
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=balaji-aadi&layout=compact&theme=vision-friendly-dark)
+![Top Langs](https://github-readme-stats.vercel.app/api/top-langs?username=balaji-aadi&layout=compact&theme=dark)
 
 ![GitHub Streak](https://streak-stats.demolab.com/?user=balaji-aadi&theme=tokyonight)
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=balaji-aadi&show_icons=true&theme=dracula&count_private=true)
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=balaji-aadi&show_icons=true&theme=dark&count_private=true)
 
 </div>
 
