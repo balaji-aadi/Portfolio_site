@@ -9,11 +9,12 @@ import HomePage from './components/HomePage'
 import AboutPage from './components/AboutPage'
 import Footer from './components/Footer'
 import ProjectsPage from './components/ProjectsPage'
+import Gallery from './components/Gallery'
 import TransitionEffect from './components/TransitionEffect'
 import ScrollToTop from './components/ScrollToTop'
 // import { AnimatePresence } from 'framer-motion'
 
-
+// Galary code -> BalajiAadi2000
 
 const App = () => {
   return (
@@ -26,6 +27,7 @@ const App = () => {
           <Route path='/' element={<HomePage />} />
           <Route path='/about' element={<AboutPage />} />
           <Route path='/projects' element={<ProjectsPage />} />
+          <Route path='/gallery' element={<Gallery />} />
         </Routes>
         <Footer />
       </BrowserRouter>

@@ -21,6 +21,7 @@ const Navbar = () => {
     { id: 1, link: "Home", path: "/" },
     { id: 2, link: "About", path: "/about" },
     { id: 3, link: "Projects", path: "/projects" },
+    { id: 4, link: "Gallery", path: "/gallery" },
   ];
 
   return (
