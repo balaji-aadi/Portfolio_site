@@ -14,13 +14,5 @@ export const galleryList = [
     "isPrivate": false,
     "category": "General",
     "date": "2026-05-07"
-  },
-  {
-    "id": "img-2",
-    "title": "DAVE EXP",
-    "src": "gallery/dave-exp.jpeg",
-    "isPrivate": false,
-    "category": "General",
-    "date": "2026-05-07"
   }
 ];
