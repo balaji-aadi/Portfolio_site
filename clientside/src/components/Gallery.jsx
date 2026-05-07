@@ -129,14 +129,16 @@ const Gallery = () => {
                 }
               }}
             >
-              {/* Image Content */}
+              {/* Image Content - Securely handled src */}
               <div className={`w-full h-full transition-all duration-700 ${item.isPrivate && !isUnlocked ? "blur-2xl scale-110 grayscale" : "group-hover:scale-105"}`}>
                 <img
-                  src={`/${item.src}`}
-                  alt={item.title}
+                  src={item.isPrivate && !isUnlocked ? "" : `/${item.src}`}
+                  alt={item.isPrivate && !isUnlocked ? "Confidential" : item.title}
                   className="w-full h-full object-cover"
                   onError={(e) => {
-                    e.target.src = "https://via.placeholder.com/400x400?text=" + item.title;
+                    if (!(item.isPrivate && !isUnlocked)) {
+                      e.target.src = "https://via.placeholder.com/400x400?text=" + item.title;
+                    }
                   }}
                 />
               </div>
