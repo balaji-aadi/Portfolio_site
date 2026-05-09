@@ -28,9 +28,9 @@ const Lightbox = ({ src, onClose }) => {
             </button>
             <div className="w-full h-full flex items-center justify-center relative" onClick={e => e.stopPropagation()}>
                 {isVideo ? (
-                    <video src={`/${src}`} autoPlay controls className="max-w-full max-h-full rounded-xl shadow-2xl" />
+                    <video src={process.env.PUBLIC_URL + '/' + src} autoPlay controls className="max-w-full max-h-full rounded-xl shadow-2xl" />
                 ) : (
-                    <img src={`/${src}`} alt="Full view" className="max-w-full max-h-full object-contain rounded-xl shadow-2xl" />
+                    <img src={process.env.PUBLIC_URL + '/' + src} alt="Full view" className="max-w-full max-h-full object-contain rounded-xl shadow-2xl" />
                 )}
             </div>
         </motion.div>
@@ -53,7 +53,7 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
   }, [project.id]);
 
   const RenderMedia = ({ src, className = "" }) => {
-    const isVideo = src?.toLowerCase().endsWith(".mp4");
+    const isVideo = typeof src === 'string' && src.toLowerCase().endsWith(".mp4");
     return (
         <div 
             className={`relative group cursor-pointer overflow-hidden rounded-xl bg-black/5 ${className}`}
@@ -61,11 +61,17 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
         >
             {isVideo ? (
                 <video 
-                    key={src} src={`/${src}`} autoPlay loop muted playsInline 
-                    className="w-full h-full object-cover" 
-                />
+                    key={src} 
+                    autoPlay 
+                    loop 
+                    muted 
+                    playsInline 
+                    className="w-full h-full object-contain" 
+                >
+                    <source src={process.env.PUBLIC_URL + '/' + src} type="video/mp4" />
+                </video>
             ) : (
-                <img src={`/${src}`} alt="" className="w-full h-full object-cover" />
+                <img src={process.env.PUBLIC_URL + '/' + src} alt="" className="w-full h-full object-cover" />
             )}
             <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
                 <div className="bg-white/20 backdrop-blur-md p-3 rounded-full text-white scale-75 group-hover:scale-100 transition-transform">
@@ -76,51 +82,97 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
     );
   };
 
+  const MediaSlider = ({ media }) => {
+    const [index, setIndex] = useState(0);
+
+    if (!media || media.length === 0) return null;
+
+    if (!Array.isArray(media)) {
+        return <RenderMedia src={media} className="aspect-video" />;
+    }
+
+    const nextSlide = () => setIndex((prev) => (prev + 1) % media.length);
+    const prevSlide = () => setIndex((prev) => (prev - 1 + media.length) % media.length);
+
+    return (
+        <div className="relative group w-full aspect-video rounded-xl overflow-hidden bg-black/5 shadow-lg">
+            <AnimatePresence mode="wait">
+                <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.3 }}
+                    className="w-full h-full"
+                >
+                    <RenderMedia src={media[index]} className="w-full h-full" />
+                </motion.div>
+            </AnimatePresence>
+
+            {media.length > 1 && (
+                <>
+                    {/* Navigation Buttons */}
+                    <button 
+                        onClick={(e) => { e.stopPropagation(); prevSlide(); }}
+                        className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity z-10"
+                    >
+                        <MdChevronLeft size={24} />
+                    </button>
+                    <button 
+                        onClick={(e) => { e.stopPropagation(); nextSlide(); }}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity z-10"
+                    >
+                        <MdChevronRight size={24} />
+                    </button>
+
+                    {/* Indicator */}
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                        {media.map((_, i) => (
+                            <div 
+                                key={i} 
+                                className={`w-1.5 h-1.5 rounded-full transition-all ${index === i ? "bg-white w-4" : "bg-white/40"}`}
+                            />
+                        ))}
+                    </div>
+                    
+                    {/* Counter Tag */}
+                    <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full">
+                        <span className="text-[10px] font-black text-white tracking-widest uppercase">
+                            {index + 1} / {media.length}
+                        </span>
+                    </div>
+                </>
+            )}
+        </div>
+    );
+  };
+
   const CaseSection = ({ title, items, tag }) => {
     if (!items || items.length === 0) return null;
     return (
-      <div className="mt-20 md:mt-40 first:mt-12 w-full text-left border-t border-black/5 pt-16 md:pt-20">
-        <div className="flex flex-col gap-4 mb-16 md:mb-32">
+      <div className="mt-12 md:mt-20 first:mt-12 w-full text-left border-t border-black/5 pt-8 md:pt-12">
+        <div className="flex flex-col gap-4 mb-8 md:mb-16">
             <p className="text-[10px] font-black tracking-[0.8em] text-neutral-300 uppercase font-inter">{tag || "Narrative"}</p>
             <h3 className="text-3xl md:text-5xl font-inter font-black text-gray-950 tracking-tight uppercase leading-none">{title}</h3>
         </div>
 
-        <div className="space-y-32 md:space-y-56">
-          {items.map((item, idx) => (
+        <div className="space-y-12 md:space-y-20">
+          {items.map((item, idx) => {
+            const hasMedia = item.media && item.media.length > 0;
+            return (
             <div 
                 key={idx} 
-                className={`flex flex-col ${idx % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"} gap-8 md:gap-24 items-center w-full transition-all duration-700 ease-in-out`}
+                className={`flex flex-col ${hasMedia ? (idx % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse") : ""} gap-8 md:gap-24 items-center w-full transition-all duration-700 ease-in-out`}
             >
-                {/* Media Board */}
-                <div className="w-full lg:w-1/2 flex flex-col gap-4">
-                    {Array.isArray(item.media) ? (
-                        <div className="relative group/media">
-                            <div 
-                                className="flex gap-4 w-full overflow-x-auto pb-4 no-scrollbar snap-x"
-                                onScroll={(e) => {
-                                    const { scrollLeft, scrollWidth, clientWidth } = e.currentTarget;
-                                    const index = Math.round((scrollLeft / (scrollWidth - clientWidth)) * (item.media.length - 1));
-                                    const indicator = document.getElementById(`media-indicator-${idx}-${item.title}`);
-                                    if (indicator) indicator.innerText = `${index + 1} / ${item.media.length}`;
-                                }}
-                            >
-                                {item.media.map((m, mIdx) => (
-                                    <RenderMedia key={mIdx} src={m} className="min-w-[280px] md:min-w-[400px] aspect-video snap-start" />
-                                ))}
-                            </div>
-                            <div className="flex justify-start mt-2">
-                                <span id={`media-indicator-${idx}-${item.title}`} className="text-[10px] font-black tracking-widest text-rose-500 bg-rose-50 px-3 py-1 rounded-full uppercase">
-                                    1 / {item.media.length}
-                                </span>
-                            </div>
-                        </div>
-                    ) : (
-                        <RenderMedia src={item.media} className="aspect-video" />
-                    )}
+                {/* Media Board (Slider) */}
+                {hasMedia && (
+                <div className="w-full lg:w-1/2">
+                    <MediaSlider media={item.media} />
                 </div>
+                )}
 
                 {/* Text Data */}
-                <div className={`w-full lg:w-1/2 text-left space-y-6 md:space-y-8 ${idx % 2 === 0 ? "lg:pl-12" : "lg:pr-12"}`}>
+                <div className={`w-full ${hasMedia ? 'lg:w-1/2' : 'lg:w-full'} text-left space-y-6 md:space-y-8 ${hasMedia ? (idx % 2 === 0 ? "lg:pl-12" : "lg:pr-12") : ""}`}>
                     <div className="space-y-2">
                         <p className="text-[10px] font-black tracking-[0.5em] uppercase text-rose-500 font-inter">{idx + 1} / {items.length}</p>
                         <h4 className="text-2xl md:text-4xl font-inter font-black text-gray-950 tracking-tighter uppercase leading-tight">{item.title}</h4>
@@ -133,7 +185,7 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
                     </div>
                 </div>
             </div>
-          ))}
+          )})}
         </div>
       </div>
     );
@@ -173,11 +225,30 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
                         <div className="mb-10 text-left space-y-8 md:space-y-16">
                             <h1 className="text-3xl md:text-5xl lg:text-7xl xl:text-8xl font-inter font-black leading-tight text-gray-950 antialiased tracking-tighter uppercase">{project.title}</h1>
                             
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24 items-start">
+                            {project.techStackPills && (
+                                <div className="flex flex-wrap gap-2 md:gap-3">
+                                    {project.techStackPills.map((pill, i) => (
+                                        <span key={i} className="px-3 py-1.5 md:px-4 md:py-2 bg-black/5 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest text-gray-800">{pill}</span>
+                                    ))}
+                                </div>
+                            )}
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24 items-start border-t border-black/5 pt-8 md:pt-16">
                                 {/* LEFT META */}
                                 <div className="space-y-4 md:space-y-8">
                                     <p className="text-[10px] font-black tracking-[0.8em] uppercase text-neutral-300 font-inter">Global Objective</p>
-                                    <h4 className="text-xl md:text-3xl font-semibold text-gray-800 font-inter leading-relaxed">{project.objective}</h4>
+                                    <h4 className="text-xl md:text-3xl font-semibold text-gray-800 font-inter leading-relaxed">{project.subtitle || project.objective}</h4>
+                                    
+                                    {project.metadata && (
+                                        <div className="grid grid-cols-2 gap-4 pt-8 border-t border-black/5">
+                                            {Object.entries(project.metadata).map(([key, val]) => (
+                                                <div key={key}>
+                                                    <p className="text-[10px] font-black tracking-widest uppercase text-neutral-400 mb-1">{key}</p>
+                                                    <p className="text-xs md:text-sm font-semibold text-gray-800">{val}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
 
                                 {/* RIGHT STRATEGY */}
@@ -188,14 +259,61 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
                             </div>
                         </div>
 
+                        {/* PROBLEM STATEMENT */}
+                        {project.problemStatement && (
+                            <div className="my-10 md:my-16 p-6 md:p-10 bg-black/5 rounded-[2rem] border border-black/10 text-center relative overflow-hidden">
+                                <div className="absolute top-0 left-0 w-2 h-full bg-rose-500"></div>
+                                <p className="text-[10px] font-black tracking-[1em] uppercase text-rose-500 mb-8">The Problem Statement</p>
+                                <h3 className="text-xl md:text-3xl lg:text-4xl font-inter font-medium text-gray-800 leading-relaxed max-w-4xl mx-auto italic">
+                                    "{project.problemStatement}"
+                                </h3>
+                            </div>
+                        )}
+
                         {/* MODULAR SECTIONS */}
-                        <CaseSection title="Technical Highlights" items={project.highlights} tag="Study 01" />
-                        <CaseSection title="System Challenges" items={project.challenges} tag="Study 02" />
-                        <CaseSection title="Security Governance" items={project.security} tag="Study 03" />
+                        <CaseSection title={project.engineeringHighlights ? "Core System Features" : "Technical Highlights"} items={project.highlights} tag="Study 01" />
+                        
+                        {project.engineeringHighlights && (
+                            <div className="mt-12 md:mt-20 border-t border-black/5 pt-8 md:pt-12 text-left">
+                                <div className="flex flex-col gap-4 mb-8 md:mb-12">
+                                    <p className="text-[10px] font-black tracking-[0.8em] text-neutral-300 uppercase font-inter">Engineering 02</p>
+                                    <h3 className="text-3xl md:text-5xl font-inter font-black text-gray-950 tracking-tight uppercase leading-none">Engineering Highlights</h3>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                                    {project.engineeringHighlights.map((item, i) => (
+                                        <div key={i} className="p-6 md:p-8 bg-white border border-black/5 shadow-lg rounded-[2rem] hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
+                                            <p className="text-[10px] font-black tracking-widest text-rose-500 mb-6 uppercase border-b border-black/5 pb-4 inline-block">0{i+1}</p>
+                                            <h4 className="text-xl md:text-2xl font-black text-gray-950 mb-4">{item.title}</h4>
+                                            <p className="text-neutral-500 leading-relaxed">{item.description}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
 
                         {/* ARCHITECTURE BLOCKS */}
-                        {(project.systemDesign || project.devops) && (
-                            <div className="mt-20 md:mt-28 py-16 md:py-20 border-y border-black/5 w-full text-left grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-24">
+                        {project.architecture && typeof project.architecture === 'object' ? (
+                            <div className="mt-12 md:mt-20 border-t border-black/5 pt-8 md:pt-12 text-left">
+                                <div className="flex flex-col gap-4 mb-8 md:mb-12">
+                                    <p className="text-[10px] font-black tracking-[0.8em] text-neutral-300 uppercase font-inter">Architecture 03</p>
+                                    <h3 className="text-3xl md:text-5xl font-inter font-black text-gray-950 tracking-tight uppercase leading-none">System Architecture</h3>
+                                </div>
+                                <div className="bg-gray-950 p-6 md:p-10 rounded-[2.5rem] text-white">
+                                    <div className="font-mono text-xs md:text-sm text-emerald-400 mb-8 md:mb-12 p-4 md:p-6 bg-white/5 rounded-xl border border-white/10 overflow-x-auto whitespace-nowrap">
+                                        {project.architecture.diagram}
+                                    </div>
+                                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
+                                        {project.architecture.layers.map((layer, i) => (
+                                            <div key={i} className="space-y-4">
+                                                <h4 className="text-lg font-black tracking-widest text-white/90 uppercase">{layer.name}</h4>
+                                                <p className="text-white/60 text-sm leading-relaxed">{layer.description}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        ) : (project.systemDesign || project.devops) ? (
+                            <div className="mt-12 md:mt-16 py-8 md:py-12 border-y border-black/5 w-full text-left grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16">
                                 {project.systemDesign && (
                                     <div className="space-y-6 md:space-y-10">
                                         <div className="flex items-center gap-4">
@@ -215,22 +333,74 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
                                     </div>
                                 )}
                             </div>
+                        ) : null}
+
+                        <CaseSection title="Engineering Challenges" items={project.challenges} tag="Study 04" />
+
+                        {/* TECHNICAL DEEP DIVES */}
+                        {(project.securityDetails || project.performanceOptimization || project.futureScaling) && (
+                            <div className="mt-12 md:mt-20 border-t border-black/5 pt-8 md:pt-12 text-left">
+                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+                                    {project.securityDetails && (
+                                        <div className="space-y-8">
+                                            <h4 className="text-xl font-black text-gray-950 uppercase tracking-tight flex items-center gap-3"><MdSecurity size={24} className="text-rose-500" /> Security</h4>
+                                            <div className="flex flex-wrap gap-2">
+                                                {project.securityDetails.list.map((t, i) => <span key={i} className="text-xs px-3 py-1.5 bg-rose-50 border border-rose-100 text-rose-600 rounded-md font-semibold shadow-sm">{t}</span>)}
+                                            </div>
+                                            <p className="text-neutral-500 text-sm leading-relaxed">{project.securityDetails.explanation}</p>
+                                        </div>
+                                    )}
+                                    {project.performanceOptimization && (
+                                        <div className="space-y-8">
+                                            <h4 className="text-xl font-black text-gray-950 uppercase tracking-tight flex items-center gap-3"><MdArchitecture size={24} className="text-blue-500" /> Performance</h4>
+                                            <div className="flex flex-wrap gap-2">
+                                                {project.performanceOptimization.list.map((t, i) => <span key={i} className="text-xs px-3 py-1.5 bg-blue-50 border border-blue-100 text-blue-600 rounded-md font-semibold shadow-sm">{t}</span>)}
+                                            </div>
+                                            <p className="text-neutral-500 text-sm leading-relaxed">{project.performanceOptimization.explanation}</p>
+                                        </div>
+                                    )}
+                                    {project.futureScaling && (
+                                        <div className="space-y-8">
+                                            <h4 className="text-xl font-black text-gray-950 uppercase tracking-tight flex items-center gap-3"><MdArrowOutward size={24} className="text-emerald-500" /> Future Scaling</h4>
+                                            <div className="flex flex-col gap-3">
+                                                {project.futureScaling.map((t, i) => (
+                                                    <div key={i} className="flex items-center gap-3 text-sm text-neutral-600 font-medium bg-black/5 px-4 py-2 rounded-lg">
+                                                        <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div> {t}
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                        
+                        {project.security && !project.securityDetails && (
+                            <CaseSection title="Security Governance" items={project.security} tag="Study 05" />
+                        )}
+
+                        {project.learnings && (
+                            <div className="mt-12 md:mt-20 p-6 md:p-10 bg-gray-900 text-white rounded-[2rem] shadow-2xl text-left relative overflow-hidden">
+                                <div className="absolute -top-10 -right-10 opacity-10"><MdArchitecture size={200} /></div>
+                                <h4 className="text-[10px] font-black tracking-[0.8em] text-neutral-400 uppercase font-inter mb-6 relative z-10">Key Learnings</h4>
+                                <p className="text-base md:text-xl leading-relaxed font-medium relative z-10">{project.learnings}</p>
+                            </div>
                         )}
 
                         {/* ACTIONS - Conditionally hidden for private projects */}
                         {!project.isPrivate && (
-                            <div className="mt-32 flex flex-col md:flex-row gap-8 w-full pb-20">
+                            <div className="mt-16 flex flex-col md:flex-row gap-6 w-full pb-12">
                                 {project.links?.live && (
-                                    <Link to={project.links.live} target="_blank" className="flex-[2] text-center bg-gray-950 text-white py-8 md:py-12 rounded-2xl md:rounded-[2rem] font-black uppercase tracking-[0.2em] hover:bg-black transition-all shadow-2xl flex items-center justify-center gap-4 font-inter text-lg">Launch Interaction <MdArrowOutward size={24} /></Link>
+                                    <Link to={project.links.live} target="_blank" className="flex-[2] text-center bg-gray-950 text-white py-6 md:py-8 rounded-2xl md:rounded-[2rem] font-black uppercase tracking-[0.2em] hover:bg-black transition-all shadow-2xl flex items-center justify-center gap-4 font-inter text-lg">Launch Interaction <MdArrowOutward size={24} /></Link>
                                 )}
                                 {project.links?.github && (
-                                    <Link to={project.links.github} target="_blank" className="flex-1 text-center bg-black/5 text-gray-800 py-8 md:py-12 rounded-2xl md:rounded-[2rem] font-black uppercase tracking-[0.2em] hover:bg-black/10 transition-all font-inter text-lg">View Source Code</Link>
+                                    <Link to={project.links.github} target="_blank" className="flex-1 text-center bg-black/5 text-gray-800 py-6 md:py-8 rounded-2xl md:rounded-[2rem] font-black uppercase tracking-[0.2em] hover:bg-black/10 transition-all font-inter text-lg">View Source Code</Link>
                                 )}
                             </div>
                         )}
                         
                         {project.isPrivate && (
-                            <div className="mt-32 flex flex-col items-center justify-center gap-4 py-20 border-t border-black/5">
+                            <div className="mt-16 flex flex-col items-center justify-center gap-4 py-12 border-t border-black/5">
                                 <p className="text-[10px] font-black tracking-[1em] uppercase text-neutral-300">Confidentiality Note</p>
                                 <p className="text-neutral-400 font-inter text-sm md:text-base italic">Interaction and source code for this enterprise project are currently under NDA.</p>
                             </div>
@@ -272,17 +442,25 @@ const ModernProjectsView = () => {
     setSelectedId(modernProjects[nextIndex].id);
   };
 
-  const RenderRegistyMedia = ({ src }) => {
+  const RenderRegistryMedia = ({ src }) => {
     const isVideo = src?.toLowerCase().endsWith(".mp4");
     if (isVideo) {
         return (
             <video 
-                key={src} src={`/${src}`} autoPlay loop muted playsInline 
-                className="w-full h-full object-cover" 
-            />
+                key={src} 
+                autoPlay 
+                loop 
+                muted 
+                playsInline 
+                className="w-full h-full object-contain"
+                style={{ backgroundColor: '#000' }}
+            >
+                <source src={process.env.PUBLIC_URL + '/' + src} type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
         );
     }
-    return <img src={`/${src}`} alt="" className="w-full h-full object-cover" />;
+    return <img src={process.env.PUBLIC_URL + '/' + src} alt="" className="w-full h-full object-cover" />;
   };
 
   return (
@@ -323,7 +501,7 @@ const ModernProjectsView = () => {
                       <div className="relative w-full aspect-video lg:aspect-[16/11] max-w-2xl lg:max-w-none">
                           <div className="absolute inset-0 bg-white shadow-2xl border border-black/5 rounded-xl p-2 md:p-4 overflow-hidden">
                               <div className="w-full h-full bg-[#0a0a0c] overflow-hidden relative shadow-inner rounded-lg">
-                                  <RenderRegistyMedia src={activeProject.media} />
+                                  <RenderRegistryMedia src={activeProject.media} />
                               </div>
                           </div>
                       </div>
