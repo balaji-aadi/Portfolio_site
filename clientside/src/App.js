@@ -1,8 +1,5 @@
 import React from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-// import Books from './pages/Books'
-// import Add from './pages/Add'
-// import Update from './pages/Update'
 import './style.css'
 import Navbar from './components/Navbar'
 import HomePage from './components/HomePage'
@@ -12,7 +9,6 @@ import ProjectsPage from './components/ProjectsPage'
 import Gallery from './components/Gallery'
 import TransitionEffect from './components/TransitionEffect'
 import ScrollToTop from './components/ScrollToTop'
-// import { AnimatePresence } from 'framer-motion'
 
 // Galary code -> BalajiAadi2000
 
