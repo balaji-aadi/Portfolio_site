@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { MdArrowOutward, MdClose, MdChevronLeft, MdChevronRight, MdHistory, MdSecurity, MdArchitecture, MdTerminal, MdFullscreen } from "react-icons/md";
 import { motion, AnimatePresence } from "framer-motion";
@@ -17,24 +18,26 @@ const Lightbox = ({ src, onClose }) => {
     if (!src) return null;
     const isVideo = src.toLowerCase().endsWith(".mp4");
 
-    return (
+    const content = (
         <motion.div 
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] bg-black/95 flex items-center justify-center p-4 md:p-12"
+            className="fixed inset-0 z-[999999] bg-black/95 flex items-center justify-center p-2 md:p-8"
             onClick={onClose}
         >
-            <button className="absolute top-8 right-8 text-white hover:scale-110 transition-transform p-4 bg-white/10 rounded-full">
-                <MdClose size={32} />
+            <button className="absolute top-4 right-4 md:top-8 md:right-8 text-white hover:scale-110 transition-transform p-3 md:p-4 bg-white/10 rounded-full z-[100]">
+                <MdClose size={24} className="w-6 h-6 md:w-8 md:h-8" />
             </button>
-            <div className="w-full h-full flex items-center justify-center relative" onClick={e => e.stopPropagation()}>
+            <div className="w-full h-full max-w-[95vw] max-h-[95vh] flex items-center justify-center relative" onClick={e => e.stopPropagation()}>
                 {isVideo ? (
-                    <video src={process.env.PUBLIC_URL + '/' + src} autoPlay controls className="max-w-full max-h-full rounded-xl shadow-2xl" />
+                    <video src={process.env.PUBLIC_URL + '/' + src} autoPlay controls className="w-full h-auto max-h-[90vh] object-contain rounded-xl shadow-2xl" />
                 ) : (
-                    <img src={process.env.PUBLIC_URL + '/' + src} alt="Full view" className="max-w-full max-h-full object-contain rounded-xl shadow-2xl" />
+                    <img src={process.env.PUBLIC_URL + '/' + src} alt="Full view" className="w-full h-auto max-h-[90vh] object-contain rounded-xl shadow-2xl" />
                 )}
             </div>
         </motion.div>
     );
+
+    return createPortal(content, document.body);
 };
 
 // --- 🛡️ COMPONENT-LEVEL "PROP-LOCK" (Isolated Case Study) ---
@@ -66,6 +69,7 @@ const ProjectCaseStudy = ({ project, onClose, onNext, onPrev }) => {
                     loop 
                     muted 
                     playsInline 
+                    controls
                     className="w-full h-full object-contain" 
                 >
                     <source src={process.env.PUBLIC_URL + '/' + src} type="video/mp4" />
@@ -452,6 +456,7 @@ const ModernProjectsView = () => {
                 loop 
                 muted 
                 playsInline 
+                controls
                 className="w-full h-full object-contain"
                 style={{ backgroundColor: '#000' }}
             >

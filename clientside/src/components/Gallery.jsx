@@ -68,26 +68,28 @@ const Gallery = () => {
 
       <div className="max-w-7xl w-full px-6 relative z-10">
         {/* Header Section */}
-        <div className="mb-16 text-left space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="mb-16 text-left space-y-6 md:space-y-4">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 w-full">
             <div>
               <p className="text-[10px] font-black tracking-[0.8em] text-neutral-300 uppercase">Registry 02</p>
               <h2 className="text-4xl md:text-6xl font-black text-gray-950 tracking-tighter uppercase">Visual Archives</h2>
             </div>
-            <button
-              onClick={() => isUnlocked ? handleManualLock() : setShowUnlockModal(true)}
-              className={`flex items-center gap-3 px-6 py-3 rounded-full border transition-all ${
-                isUnlocked 
-                ? "bg-rose-50 border-rose-200 text-rose-600" 
-                : "bg-black border-black text-white hover:bg-gray-800"
-              } font-black uppercase text-[10px] tracking-widest`}
-            >
-              {isUnlocked ? (
-                <><MdLockOpen size={18} /> Vault Unlocked ({formatTime(timeLeft)})</>
-              ) : (
-                <><MdLock size={18} /> Unlock Private Vault</>
-              )}
-            </button>
+            <div className="">
+              <button
+                onClick={() => isUnlocked ? handleManualLock() : setShowUnlockModal(true)}
+                className={`flex w-full md:w-max justify-center items-center gap-3 px-6 py-4 md:py-3 rounded-full border transition-all ${
+                  isUnlocked 
+                  ? "bg-rose-50 border-rose-200 text-rose-600" 
+                  : "bg-black border-black text-white hover:bg-gray-800"
+                } font-black uppercase text-[10px] md:text-xs tracking-widest flex-shrink-0`}
+              >
+                {isUnlocked ? (
+                  <><MdLockOpen size={18} /> Vault Unlocked ({formatTime(timeLeft)})</>
+                ) : (
+                  <><MdLock size={18} /> Unlock Private Vault</>
+                )}
+              </button>
+            </div>
           </div>
           <p className="text-gray-500 max-w-2xl text-sm md:text-base">
             A curated collection of professional milestones, certificates, and behind-the-scenes glimpses into my technical workspace.
@@ -313,29 +315,29 @@ const Gallery = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] bg-black/95 flex items-center justify-center p-4 md:p-12"
+            className="fixed inset-0 z-[999999] bg-black/95 flex items-center justify-center p-2 md:p-8"
             onClick={() => setSelectedImage(null)}
           >
-            <button className="absolute top-8 right-8 text-white hover:scale-110 transition-transform p-4 bg-white/10 rounded-full z-[210]">
-              <MdClose size={32} />
+            <button className="absolute top-4 right-4 md:top-8 md:right-8 text-white hover:scale-110 transition-transform p-3 md:p-4 bg-white/10 rounded-full z-[100000]">
+              <MdClose size={24} className="w-6 h-6 md:w-8 md:h-8" />
             </button>
             <motion.div 
               initial={{ scale: 0.9 }}
               animate={{ scale: 1 }}
-              className="w-full h-full flex flex-col items-center justify-center relative" 
+              className="w-full h-full max-w-[95vw] max-h-[95vh] flex flex-col items-center justify-center relative" 
               onClick={e => e.stopPropagation()}
             >
               <img
                 src={`/${selectedImage.src}`}
                 alt={selectedImage.title}
-                className="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl"
+                className="w-auto h-auto max-w-full max-h-[75vh] md:max-h-[80vh] object-contain rounded-xl shadow-2xl"
                 onError={(e) => {
                   e.target.src = "https://via.placeholder.com/800x600?text=" + selectedImage.title;
                 }}
               />
-              <div className="mt-8 text-center space-y-2">
-                <p className="text-rose-400 text-[10px] font-black uppercase tracking-[0.5em]">{selectedImage.category} • {selectedImage.date}</p>
-                <h2 className="text-white text-3xl font-black uppercase tracking-tight">{selectedImage.title}</h2>
+              <div className="mt-4 md:mt-8 text-center space-y-1 md:space-y-2">
+                <p className="text-rose-400 text-[8px] md:text-[10px] font-black uppercase tracking-[0.5em]">{selectedImage.category} • {selectedImage.date}</p>
+                <h2 className="text-white text-xl md:text-3xl font-black uppercase tracking-tight">{selectedImage.title}</h2>
               </div>
             </motion.div>
           </motion.div>
