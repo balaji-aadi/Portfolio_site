@@ -17,10 +17,10 @@ export const galleryList = [
   },
   {
     "id": "img-2",
-    "title": "Nable Office",
-    "src": "gallery/office1.jpeg",
+    "title": "Low Level Design Certificate",
+    "src": "gallery/LLD-certificate.png",
     "isPrivate": false, 
-    "category": "Workplace Media",
+    "category": "certificate",
   },
   {
     "id": "img-3",

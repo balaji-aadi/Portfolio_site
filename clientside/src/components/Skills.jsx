@@ -47,7 +47,7 @@ const Skills = ({ id, path, name }) => {
           <img
             src={path}
             alt={name}
-            className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 object-contain"
+            className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
           />
         </div>
         {/* Hover overlay with 3D feel */}

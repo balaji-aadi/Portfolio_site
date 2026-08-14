@@ -9,7 +9,7 @@ import { modernProjects } from "./projectList";
 // --- 🏷️ SUBTLE WATERMARK ---
 const Watermark = () => (
   <div className="fixed bottom-10 right-14 z-[100] pointer-events-none select-none opacity-20 hidden md:block">
-    <span className="text-[12px] font-black uppercase tracking-[1.5em] text-neutral-400 font-inter">Aadi.</span>
+    <span className="text-[25px] font-black tracking-[1em] text-neutral-500 font-inter">AAdi.</span>
   </div>
 );
 

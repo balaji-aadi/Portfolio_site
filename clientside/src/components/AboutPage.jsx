@@ -49,15 +49,17 @@ const TiltCard = ({ children, className = "" }) => {
 
 const AboutPage = () => {
   const techSkills = [
-    { id: 1, imgPath: "/js.png", name: "JavaScript" },
-    { id: 2, imgPath: "/html.png", name: "HTML" },
-    { id: 3, imgPath: "/redux.png", name: "Redux" },
-    { id: 4, imgPath: "/tailwindcss.png", name: "Tailwind" },
-    { id: 5, imgPath: "/reactjs.png", name: "React" },
-    { id: 6, imgPath: "/nodejs.png", name: "Node.js" },
-    { id: 7, imgPath: "/mysql.png", name: "MySQL" },
+    { id: 1, imgPath: "/html.png", name: "HTML" },
+    { id: 2, imgPath: "/css.png", name: "CSS" },
+    { id: 3, imgPath: "/js.png", name: "JavaScript" },
+    { id: 4, imgPath: "/reactjs.png", name: "React" },
+    { id: 5, imgPath: "/redux.png", name: "Redux" },
+    { id: 6, imgPath: "/tailwindcss.png", name: "Tailwind" },
+    { id: 7, imgPath: "/nodejs.png", name: "Node.js" },
     { id: 8, imgPath: "/mongodb.png", name: "MongoDB" },
-    { id: 9, imgPath: "/css.png", name: "CSS" },
+    { id: 9, imgPath: "/mysql.png", name: "MySQL" },
+    { id: 10, imgPath: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg", name: "C++" },
+    { id: 11, imgPath: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", name: "Python" },
   ];
 
   const deploymentSkills = [
@@ -182,7 +184,7 @@ const AboutPage = () => {
         </div>
 
         {/* STATS SECTION */}
-        <section className="w-full mt-24 md:mt-32">
+        <section className="w-full mt-16 md:mt-24">
           <div className="w-full max-w-6xl mx-auto px-4 perspective-1000">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
               {stats.map((stat, i) => (
@@ -215,19 +217,19 @@ const AboutPage = () => {
         </section>
 
         {/* SKILLS SECTION */}
-        <section className="w-full mt-32 md:mt-48">
+        <section className="w-full mt-20 md:mt-32">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-16 md:mb-24"
+            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-12 md:mb-16"
           >
             Skills & Expertise
           </motion.h2>
 
-          <div className="mb-20">
-            <h3 className="text-sm font-black uppercase tracking-[0.6em] text-neutral-300 text-center mb-12">Tech Stack</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-10 place-items-center max-w-6xl mx-auto w-full">
+          <div className="mb-12 md:mb-16">
+            <h3 className="text-sm font-black uppercase tracking-[0.6em] text-neutral-300 text-center mb-8 md:mb-10">Tech Stack</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-8 place-items-center max-w-6xl mx-auto w-full">
               {techSkills.map((data, i) => (
                 <motion.div
                   key={data.id}
@@ -243,7 +245,7 @@ const AboutPage = () => {
           </div>
 
           <div>
-            <h3 className="text-sm font-black uppercase tracking-[0.6em] text-neutral-300 text-center mb-12">Infrastructure & DevOps</h3>
+            <h3 className="text-sm font-black uppercase tracking-[0.6em] text-neutral-300 text-center mb-8 md:mb-10">Deployment & DevOps</h3>
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -267,12 +269,12 @@ const AboutPage = () => {
         </section>
 
         {/* EXPERIENCE SECTION */}
-        <section className="w-full mt-32 md:mt-48">
+        <section className="w-full mt-20 md:mt-32">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-16 md:mb-24"
+            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-12 md:mb-16"
           >
             Experience
           </motion.h2>
@@ -280,12 +282,12 @@ const AboutPage = () => {
         </section>
 
         {/* EDUCATION SECTION */}
-        <section className="w-full mt-32 md:mt-48">
+        <section className="w-full mt-20 md:mt-32">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-16 md:mb-24"
+            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-12 md:mb-16"
           >
             Education
           </motion.h2>
