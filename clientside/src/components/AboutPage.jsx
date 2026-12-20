@@ -3,26 +3,21 @@ import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 import Skills from "./Skills";
 import Experience from "./Experience";
 import Education from "./Education";
-import TransitionEffect from "./TransitionEffect";
 
 const TiltCard = ({ children, className = "" }) => {
   const ref = useRef(null);
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
-  const rotateX = useTransform(y, [0, 1], [12, -12]);
-  const rotateY = useTransform(x, [0, 1], [-12, 12]);
+  const rotateX = useTransform(y, [0, 1], [10, -10]);
+  const rotateY = useTransform(x, [0, 1], [-10, 10]);
   const springX = useSpring(rotateX, { stiffness: 300, damping: 30 });
   const springY = useSpring(rotateY, { stiffness: 300, damping: 30 });
 
   const handleMouseMove = (e) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    x.set(mouseX / width);
-    y.set(mouseY / height);
+    x.set((e.clientX - rect.left) / rect.width);
+    y.set((e.clientY - rect.top) / rect.height);
   };
   const handleMouseLeave = () => {
     x.set(0.5);
@@ -38,7 +33,7 @@ const TiltCard = ({ children, className = "" }) => {
         rotateX: springX,
         rotateY: springY,
         transformStyle: "preserve-3d",
-        perspective: 1000,
+        perspective: 1000
       }}
       className={className}
     >
@@ -58,8 +53,18 @@ const AboutPage = () => {
     { id: 7, imgPath: "/nodejs.png", name: "Node.js" },
     { id: 8, imgPath: "/mongodb.png", name: "MongoDB" },
     { id: 9, imgPath: "/mysql.png", name: "MySQL" },
-    { id: 10, imgPath: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg", name: "C++" },
-    { id: 11, imgPath: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", name: "Python" },
+    {
+      id: 10,
+      imgPath:
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg",
+      name: "C++"
+    },
+    {
+      id: 11,
+      imgPath:
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+      name: "Python"
+    }
   ];
 
   const deploymentSkills = [
@@ -71,172 +76,162 @@ const AboutPage = () => {
     "PM2",
     "Docker",
     "Kubernetes",
-    "System Design",
+    "System Design"
   ];
 
   const stats = [
-    { value: "300+", label: "DSA Problems solved" },
+    { value: "300+", label: "DSA Problems Solved" },
     { value: "10+", label: "Live Projects" },
-    { value: "2.5+", label: "Years of Experience" },
+    { value: "2.5+", label: "Years of Experience" }
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: (i = 1) => ({
-      opacity: 1,
-      transition: { staggerChildren: 0.08, delayChildren: 0.03 * i },
-    }),
-  };
-  const wordVariants = {
-    hidden: { opacity: 0, y: 36 },
-    visible: { opacity: 1, y: 0 },
-  };
-
-  const titleWords = "Passion Fuels Purpose!".split(" ");
-
   return (
-    <main className="flex w-full flex-col items-center justify-center overflow-x-hidden">
-      <TransitionEffect />
+    <main className="w-full bg-white text-[#111827] overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+        {/* PAGE HEADER */}
+        <header className="pb-6 sm:pb-8 border-b border-neutral-200 text-left">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF3F1] border border-[#FECDC9] mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#E34234]" />
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#E34234]">
+              Profile &amp; Background
+            </span>
+          </div>
 
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 md:mb-24">
-        {/* PAGE TITLE */}
-        <motion.h1
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-black text-center leading-tight flex flex-wrap justify-center gap-x-3 gap-y-2 mt-12 md:mt-20"
-        >
-          {titleWords.map((word, i) => (
-            <motion.span
-              key={i}
-              variants={wordVariants}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className={
-                word === "Purpose"
-                  ? "bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent inline-block"
-                  : ""
-              }
-            >
-              {word}
-            </motion.span>
-          ))}
-        </motion.h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-[#111827] leading-[1.25]"
+          >
+            Passion Fuels <span className="text-[#E34234]">Purpose.</span>
+          </motion.h1>
 
-        {/* HERO GRID: BIO & IMAGE */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start w-full mt-16 md:mt-24">
-          {/* Left: Biography Card */}
+          <p className="mt-3 text-sm sm:text-base text-neutral-600 max-w-2xl leading-relaxed">
+            Full-stack software developer building resilient backend services and
+            responsive frontend interfaces for production systems.
+          </p>
+        </header>
+
+        {/* HERO GRID: BIO & PORTRAIT */}
+        <section className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-7 order-2 lg:order-1">
             <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="relative rounded-2xl md:rounded-3xl border border-black/10 bg-white/70 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 md:p-10 lg:p-12 overflow-y-auto max-h-[80vh] md:max-h-none no-scrollbar"
-              >
-                {/* Decorative top badge */}
-                <div className="mb-8 inline-flex items-center space-x-3 bg-white px-5 py-2.5 rounded-full border border-black/5 shadow-sm">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
-                  </span>
-                  <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-black/80">
-                    Biography
-                  </span>
-                </div>
-
-                <div className="text-black/80 max-w-none space-y-6 md:space-y-8 font-medium leading-relaxed">
-                  <p className="text-xl md:text-2xl lg:text-3xl font-bold leading-snug text-black">
-                    Hey, I’m a Developer with <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">2.5+ years of experience</span> building scalable and high-performance web applications. I specialize in designing efficient backend systems using Node.js and Express, along with creating responsive, optimized frontends using React.
-                  </p>
-                  <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full my-6"></div>
-                  <p className="text-base sm:text-lg md:text-xl leading-relaxed">
-                    I’ve contributed to <strong className="text-black group relative inline-block"><span className="relative z-10">10+ production-level projects</span><span className="absolute bottom-1 left-0 w-full h-3 bg-yellow-300/60 -z-10 transform -rotate-1 rounded"></span></strong>, including business management and employee self-service platforms, where I focused on performance optimization, clean architecture, and seamless user experience. My work includes implementing secure authentication systems, designing RESTful APIs, and improving application performance using techniques like code splitting and memoization.
-                  </p>
-                  <p className="text-base sm:text-lg md:text-xl leading-relaxed">
-                    I enjoy solving real-world problems through technology and continuously improving my skills in system design, scalability, and modern web architecture. My goal is to build impactful products and grow as a strong engineer in a product-based environment.
-                  </p>
-                </div>
-              </motion.div>
-          </div>
-
-          {/* Right: Profile Image Section */}
-          <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center">
-            <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-full max-w-sm lg:max-w-md"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 lg:p-10 shadow-sm space-y-5"
             >
-                <TiltCard className="origin-center">
-                <div
-                    style={{ transform: "translateZ(24px)" }}
-                    className="rounded-2xl border-2 border-black bg-white p-3 shadow-[8px_8px_0_0_rgba(0,0,0,1)] hover:shadow-[12px_12px_0_0_rgba(0,0,0,1)] transition-all duration-300"
-                >
-                    <img
-                    src="/my_image.png"
-                    alt="Balaji Aadesh"
-                    className="w-full h-auto rounded-xl object-cover aspect-[3/4]"
-                    />
-                </div>
-                </TiltCard>
+              <div className="inline-flex items-center gap-2.5 bg-[#FFF3F1] px-4 py-1.5 rounded-full border border-[#FECDC9]">
+                <span className="w-2 h-2 rounded-full bg-[#E34234] animate-pulse" />
+                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#E34234]">
+                  Biography
+                </span>
+              </div>
+
+              <p className="text-lg sm:text-xl lg:text-[1.35rem] font-bold leading-snug text-[#111827]">
+                I&apos;m a Full Stack Developer with{" "}
+                <span className="text-[#E34234]">
+                  2.5+ years of experience
+                </span>{" "}
+                building production-ready web applications using React, Node.js,
+                and Express.js.
+              </p>
+
+              <div className="w-16 h-1 bg-[#E34234] rounded-full" />
+
+              <p className="text-sm sm:text-[15px] lg:text-base text-neutral-600 leading-relaxed font-medium">
+                I&apos;ve contributed to{" "}
+                <strong className="text-[#111827] underline decoration-[#E34234] decoration-2 underline-offset-4">
+                  10+ production projects
+                </strong>
+                , including CRM, ERP, and Employee Self-Service platforms. My
+                experience spans frontend development, REST API design, database
+                modelling, third-party integrations, and application performance
+                optimization.
+              </p>
+
+              <p className="text-sm sm:text-[15px] lg:text-base text-neutral-600 leading-relaxed font-medium">
+                I&apos;ve taken ownership of features across the development
+                lifecycle, from understanding business requirements and
+                implementing solutions to resolving production issues.
+              </p>
+
+              <p className="text-sm sm:text-[15px] lg:text-base text-[#111827] leading-relaxed font-semibold">
+                I&apos;m particularly interested in backend engineering, system
+                design, and building reliable, scalable applications.
+              </p>
             </motion.div>
           </div>
-        </div>
 
-        {/* STATS SECTION */}
-        <section className="w-full mt-16 md:mt-24">
-          <div className="w-full max-w-6xl mx-auto px-4 perspective-1000">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 24, rotateX: 20 }}
-                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.5, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={{ scale: 1.05, rotateY: 4, rotateX: 2 }}
-                  style={{ transformStyle: "preserve-3d" }}
-                  className="rounded-2xl border-2 border-black bg-white p-8 md:p-10 shadow-[8px_8px_0_0_rgba(0,0,0,1)] hover:shadow-[12px_12px_0_0_rgba(0,0,0,1)] transition-all flex flex-col items-center justify-center text-center backface-hidden"
-                >
-                  <motion.span
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 + i * 0.1, type: "spring", stiffness: 120 }}
-                    className="block text-5xl sm:text-6xl md:text-7xl font-bold text-black mb-3"
-                  >
-                    {stat.value}
-                  </motion.span>
-                  <span className="text-sm sm:text-base font-bold text-black/60 uppercase tracking-widest">
-                    {stat.label}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
+          <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+              className="w-full max-w-xs sm:max-w-sm lg:max-w-md"
+            >
+              <TiltCard>
+                <div className="rounded-2xl border-2 border-[#111827] bg-white p-3 shadow-[8px_8px_0_0_#111827] hover:shadow-[10px_10px_0_0_#E34234] hover:border-[#E34234] transition-all duration-300">
+                  <img
+                    src="/my_image.png"
+                    alt="Balaji Aadesh"
+                    decoding="async"
+                    className="w-full h-auto rounded-xl object-cover aspect-[3/4]"
+                  />
+                </div>
+              </TiltCard>
+            </motion.div>
           </div>
         </section>
 
-        {/* SKILLS SECTION */}
-        <section className="w-full mt-20 md:mt-32">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-12 md:mb-16"
-          >
-            Skills & Expertise
-          </motion.h2>
+        {/* STATS SECTION */}
+        <section className="mt-12 sm:mt-14 lg:mt-16">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
+            {stats.map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className="rounded-2xl border-2 border-[#111827] bg-white p-6 sm:p-8 shadow-[6px_6px_0_0_#111827] hover:border-[#E34234] hover:shadow-[6px_6px_0_0_#E34234] transition-[border-color,box-shadow] duration-200 flex flex-col items-center justify-center text-center"
+              >
+                <span className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#E34234] mb-1.5">
+                  {stat.value}
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-[#111827] uppercase tracking-widest">
+                  {stat.label}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+        </section>
 
-          <div className="mb-12 md:mb-16">
-            <h3 className="text-sm font-black uppercase tracking-[0.6em] text-neutral-300 text-center mb-8 md:mb-10">Tech Stack</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-8 place-items-center max-w-6xl mx-auto w-full">
+        {/* SKILLS SECTION - Compact & Symmetrically Centered (Zero Grid Gaps) */}
+        <section className="mt-12 sm:mt-14 lg:mt-16 space-y-8">
+          <div className="text-center">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#E34234]">
+              Capabilities
+            </span>
+            <h2 className="mt-2 font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#111827]">
+              Skills &amp; <span className="text-[#E34234]">Expertise</span>
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-neutral-400 text-center">
+              Tech Stack
+            </h3>
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 max-w-5xl mx-auto">
               {techSkills.map((data, i) => (
                 <motion.div
                   key={data.id}
-                  initial={{ opacity: 0, scale: 0.8 }}
+                  initial={{ opacity: 0, scale: 0.92 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.05, type: "spring", stiffness: 100 }}
+                  transition={{ delay: i * 0.03 }}
+                  className="w-[calc(50%-0.375rem)] sm:w-32 md:w-36"
                 >
                   <Skills id={data.id} path={data.imgPath} name={data.name} />
                 </motion.div>
@@ -244,53 +239,51 @@ const AboutPage = () => {
             </div>
           </div>
 
-          <div>
-            <h3 className="text-sm font-black uppercase tracking-[0.6em] text-neutral-300 text-center mb-8 md:mb-10">Deployment & DevOps</h3>
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="flex flex-wrap justify-center items-center gap-4 md:gap-6 w-full max-w-4xl mx-auto"
-            >
+          <div className="space-y-4">
+            <h3 className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-neutral-400 text-center">
+              Deployment &amp; DevOps
+            </h3>
+            <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3 max-w-4xl mx-auto">
               {deploymentSkills.map((name, i) => (
                 <motion.span
                   key={name}
-                  variants={wordVariants}
-                  transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                  whileHover={{ scale: 1.1, y: -4, boxShadow: "0 10px 20px rgba(0,0,0,0.1)" }}
-                  className="inline-flex items-center px-6 py-3 rounded-full text-sm md:text-base font-bold bg-white border-2 border-black text-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:shadow-[6px_6px_0_0_rgba(0,0,0,1)] transition-all cursor-default whitespace-nowrap"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.03 }}
+                  whileHover={{ y: -2, scale: 1.04 }}
+                  className="inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white border border-neutral-300 text-[#111827] hover:border-[#E34234] hover:text-[#E34234] hover:bg-[#FFF3F1] transition-colors cursor-default"
                 >
                   {name}
                 </motion.span>
               ))}
-            </motion.div>
+            </div>
           </div>
         </section>
 
         {/* EXPERIENCE SECTION */}
-        <section className="w-full mt-20 md:mt-32">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-12 md:mb-16"
-          >
-            Experience
-          </motion.h2>
+        <section className="mt-12 sm:mt-14 lg:mt-16 space-y-8">
+          <div className="text-center">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#E34234]">
+              Career Timeline
+            </span>
+            <h2 className="mt-2 font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#111827]">
+              Work <span className="text-[#E34234]">Experience</span>
+            </h2>
+          </div>
           <Experience />
         </section>
 
         {/* EDUCATION SECTION */}
-        <section className="w-full mt-20 md:mt-32">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="font-bold text-4xl sm:text-5xl md:text-6xl lg:text-8xl text-center mb-12 md:mb-16"
-          >
-            Education
-          </motion.h2>
+        <section className="mt-12 sm:mt-14 lg:mt-16 space-y-8">
+          <div className="text-center">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#E34234]">
+              Academic Foundation
+            </span>
+            <h2 className="mt-2 font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#111827]">
+              <span className="text-[#E34234]">Education</span>
+            </h2>
+          </div>
           <Education />
         </section>
       </div>

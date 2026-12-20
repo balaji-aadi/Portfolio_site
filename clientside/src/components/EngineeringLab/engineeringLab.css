@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Engineering Systems Lab: "FROM CODE TO MACHINES" Styles (Light Mode)
+   ========================================================================== */
+
+:root {
+  --lab-bg: #ffffff;
+  --lab-surface: rgba(255, 255, 255, 0.95);
+  --lab-border: rgba(0, 0, 0, 0.09);
+  --lab-vermilion: #E34234;
+  --lab-vermilion-subtle: rgba(227, 66, 52, 0.08);
+  --lab-text-primary: #0f172a;
+  --lab-text-secondary: #475569;
+  --lab-text-muted: #94a3b8;
+}
+
+/* Base Lab Environment (Light Mode) */
+.lab-container {
+  background-color: var(--lab-bg);
+  color: var(--lab-text-primary);
+  min-height: 100vh;
+}
+
+/* Subtle Technical Coordinate Grid Background (Light Mode) */
+.lab-grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Lab Card Surfaces */
+.lab-panel {
+  background: var(--lab-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--lab-border);
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.lab-panel-active {
+  border-color: rgba(227, 66, 52, 0.6);
+  box-shadow: 0 0 25px rgba(227, 66, 52, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Vermilion Text & Borders */
+.text-lab-vermilion {
+  color: var(--lab-vermilion);
+}
+
+.bg-lab-vermilion {
+  background-color: var(--lab-vermilion);
+}
+
+.border-lab-vermilion {
+  border-color: var(--lab-vermilion);
+}
+
+/* Custom Minimal Scrollbar for Light Mode */
+.lab-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.lab-scrollbar::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+.lab-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.lab-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--lab-vermilion);
+}

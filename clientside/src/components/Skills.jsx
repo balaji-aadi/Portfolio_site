@@ -1,71 +1,19 @@
-import React, { useRef } from "react";
-import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
 
-const Skills = ({ id, path, name }) => {
-  const ref = useRef(null);
-  const x = useMotionValue(0.5);
-  const y = useMotionValue(0.5);
-  const rotateX = useTransform(y, [0, 1], [18, -18]);
-  const rotateY = useTransform(x, [0, 1], [-18, 18]);
-  const springX = useSpring(rotateX, { stiffness: 250, damping: 25 });
-  const springY = useSpring(rotateY, { stiffness: 250, damping: 25 });
-
-  const handleMouseMove = (e) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    x.set(mouseX / rect.width);
-    y.set(mouseY / rect.height);
-  };
-  const handleMouseLeave = () => {
-    x.set(0.5);
-    y.set(0.5);
-  };
-
+const Skills = ({ path, name }) => {
   return (
     <motion.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="flex flex-col items-center justify-center p-3 perspective-1000"
+      whileHover={{ y: -4, scale: 1.03 }}
+      transition={{ type: "spring", stiffness: 320, damping: 22 }}
+      className="group w-full rounded-2xl border border-neutral-200 bg-white p-3.5 sm:p-4 flex flex-col items-center justify-center gap-2.5 hover:border-[#E34234] hover:shadow-[4px_4px_0_0_#E34234] transition-colors duration-200"
     >
-      <motion.div
-        style={{
-          rotateX: springX,
-          rotateY: springY,
-          transformStyle: "preserve-3d",
-        }}
-        className="relative p-3 sm:p-4 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-xl sm:rounded-2xl shadow-lg group cursor-pointer backface-hidden"
-        whileHover={{
-          scale: 1.08,
-          boxShadow: "0 25px 50px -12px rgba(99, 102, 241, 0.4)",
-          transition: { duration: 0.2 },
-        }}
-      >
-        <div style={{ transform: "translateZ(20px)" }} className="relative">
-          <img
-            src={path}
-            alt={name}
-            className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
-          />
-        </div>
-        {/* Hover overlay with 3D feel */}
-        <div
-          style={{ transform: "translateZ(8px)" }}
-          className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-xl sm:rounded-2xl backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-        >
-          <span className="text-white text-lg font-semibold">{name}</span>
-        </div>
-      </motion.div>
-      <motion.p
-        initial={{ opacity: 0, y: 8 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center text-sm sm:text-base font-medium mt-2"
-      >
+      <div className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl bg-neutral-50 group-hover:bg-[#FFF3F1] p-2 transition-colors">
+        <img src={path} alt={name} className="w-full h-full object-contain" />
+      </div>
+      <p className="text-center text-xs sm:text-sm font-bold text-[#111827] group-hover:text-[#E34234] transition-colors">
         {name}
-      </motion.p>
+      </p>
     </motion.div>
   );
 };

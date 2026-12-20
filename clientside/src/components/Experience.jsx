@@ -1,6 +1,5 @@
-import React, { useRef } from "react";
-import { motion, useScroll } from "framer-motion";
-import { Link } from "react-router-dom";
+import React from "react";
+import { motion } from "framer-motion";
 
 const Details = ({
   position,
@@ -9,44 +8,62 @@ const Details = ({
   time,
   address,
   tasks = [],
-  techStack,
-  index = 0,
+  techStack = [],
+  index = 0
 }) => {
   return (
     <motion.li
-      initial={{ opacity: 0, x: -24 }}
-      whileInView={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ x: 8 }}
-      className="my-6 first:mt-0 last:mb-0 w-full flex flex-col items-start justify-between"
+      transition={{ duration: 0.45, delay: index * 0.08 }}
+      className="relative pl-6 sm:pl-8"
     >
-      <div className="rounded-xl p-6 border-2 border-black/5 bg-white shadow-sm hover:shadow-md transition-all duration-300 w-full">
-        <h3 className="capitalize font-bold text-xl md:text-2xl mb-2">
-          {position}&nbsp;{" "}
-          <Link
-            to={companyLink}
-            target="_blank"
-            className="text-purple-600 hover:text-purple-700 transition-colors block md:inline mt-1 md:mt-0"
-          >
-            @{company}
-          </Link>
-        </h3>
-        <div className="flex flex-col md:flex-row md:items-center gap-2 mb-4 text-sm font-bold text-black/60">
-          <span>{time}</span>
-          <span className="hidden md:block">|</span>
-          <span>{address}</span>
+      {/* Timeline Dot */}
+      <span className="absolute -left-[7px] top-7 w-3.5 h-3.5 rounded-full bg-[#E34234] ring-4 ring-white" />
+
+      <div className="w-full rounded-2xl p-5 sm:p-7 border border-neutral-200 bg-white hover:border-[#E34234] transition-colors shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 mb-4 pb-4 border-b border-neutral-100">
+          <h3 className="font-bold text-lg sm:text-xl text-[#111827]">
+            {position}{" "}
+            <a
+              href={companyLink}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#E34234] hover:underline block sm:inline mt-0.5 sm:mt-0"
+            >
+              @{company}
+            </a>
+          </h3>
+
+          <span className="inline-flex items-center self-start lg:self-auto px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-200 text-xs sm:text-sm font-mono font-semibold text-[#111827] shrink-0">
+            {time} • {address}
+          </span>
         </div>
 
-        <ul className="list-disc leading-relaxed space-y-3 text-gray-700 font-medium text-sm md:text-base ml-4 pl-2">
+        <ul className="list-disc leading-relaxed space-y-2 text-neutral-600 font-medium text-sm sm:text-[15px] ml-4">
           {tasks.map((task, i) => (
-            <li key={i} className="pl-1">{task}</li>
+            <li key={i} className="pl-1">
+              {task}
+            </li>
           ))}
         </ul>
-        {techStack && (
-          <div className="mt-6 inline-block bg-black/5 rounded-lg px-4 py-3 border border-black/10">
-            <span className="font-bold text-sm uppercase tracking-wider text-black mr-2">Tech Stack:</span>
-            <span className="font-medium text-black/75 text-sm">{techStack}</span>
+
+        {techStack.length > 0 && (
+          <div className="mt-6 pt-5 border-t border-neutral-100">
+            <span className="block text-[11px] font-mono font-bold uppercase tracking-widest text-[#E34234] mb-2.5">
+              Tech Stack
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1 rounded-full bg-[#FFF3F1] border border-[#FECDC9] text-xs font-semibold text-[#111827]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
         )}
       </div>
@@ -55,40 +72,39 @@ const Details = ({
 };
 
 const Experience = () => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "center start"],
-  });
-
   return (
-    <div className="my-8 md:my-10">
-      <div ref={ref} className="w-full max-w-3xl mx-auto relative flex flex-col gap-8">
-        <motion.div
-          className="absolute left-0 top-3 w-[2px] h-full bg-black origin-top md:left-4"
-        />
-
-        <ul className="w-full flex flex-col items-start justify-between ml-4 md:ml-8">
+    <div className="w-full max-w-5xl mx-auto">
+      <div className="relative border-l-2 border-neutral-200 ml-2 sm:ml-4">
+        <ul className="space-y-8">
           <Details
             index={0}
-            position="Software Developer"
+            position="Full Stack Software Engineer"
             company="Nable Invent Solutions Pvt. Ltd."
             companyLink="/Experience_Letter.pdf"
             time="Oct 2023 – Mar 2026"
             address="Bilaspur, Chhattisgarh"
             tasks={[
-              "Developed and maintained 10+ production-grade web applications, including business management, CRM, ERP and employee self-service platforms.",
-              "Built scalable REST APIs using Node.js and Express, ensuring secure and efficient data handling.",
-              "Designed and optimized frontend applications using React, improving performance with techniques like code splitting and memoization.",
-              "Implemented state management using Redux Toolkit and Redux Persist, enhancing application stability and user experience.",
-              "Developed authentication and authorization systems to ensure data security and role-based access control.",
-              "Collaborated with cross-functional teams to deliver high-quality features on time."
+              "Developed and maintained 10+ production web applications, including CRM, ERP, business management, and Employee Self-Service platforms.",
+              "Designed and implemented RESTful APIs using Node.js and Express.js with cursor-based pagination, multi-field dynamic filtering, schema validation, and centralized error handling.",
+              "Built interactive React interfaces, including drag-and-drop lead management boards, quotation workflows, role-based dashboards, and employee management modules.",
+              "Optimized frontend performance through code splitting, lazy loading, memoization, and debouncing, reducing unnecessary re-renders and API requests.",
+              "Implemented authentication, role-based access control (RBAC), protected routes, and centralized state management using Redux Toolkit and Redux Persist.",
+              "Integrated third-party APIs and payment gateways with webhook signature verification, idempotent status checks, and automated retry handling.",
+              "Took ownership of production bug fixes, evolving client requirements, and feature enhancements across both frontend and backend services."
             ]}
-            techStack="React, Redux Toolkit, Node.js, Express.js, MongoDB, SQL, Tailwind CSS"
+            techStack={[
+              "JavaScript",
+              "React.js",
+              "Redux Toolkit",
+              "Node.js",
+              "Express.js",
+              "MongoDB",
+              "MySQL",
+              "PostgreSQL",
+              "Tailwind CSS"
+            ]}
           />
-        </ul>
 
-        <ul className="w-full flex flex-col items-start justify-between ml-4 md:ml-8">
           <Details
             index={1}
             position="Intern"
@@ -98,10 +114,10 @@ const Experience = () => {
             address="Jabalpur, Madhya Pradesh"
             tasks={[
               "Collaborated in a team to develop a website dashboard feature, empowering users to create, update, and delete items with an improved user interface.",
-              "Worked on core applications using frontend technologies involving React and Redux toolkit.",
+              "Worked on core applications using frontend technologies involving React and Redux Toolkit.",
               "Developed backend infrastructure and robust endpoints to seamlessly support the new features."
             ]}
-            techStack="ReactJs, NodeJs, ExpressJs, MongoDB"
+            techStack={["React.js", "Node.js", "Express.js", "MongoDB"]}
           />
         </ul>
       </div>

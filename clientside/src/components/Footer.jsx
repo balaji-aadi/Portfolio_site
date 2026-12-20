@@ -1,27 +1,35 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React from "react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="w-full border-t-2 border-black font-medium text-lg bg-white mt-24">
-      <div className="max-w-7xl mx-auto py-8 px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center">
-        <span className="text-sm md:text-base order-2 md:order-1">
+    <footer className="w-full border-t border-neutral-200 bg-white mt-auto">
+      <div className="max-w-7xl mx-auto py-7 px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center text-sm md:text-[15px] font-medium text-[#111827]">
+        <span className="order-2 md:order-1 text-neutral-600">
           {new Date().getFullYear()} &copy; All Rights Reserved.
         </span>
-        
-        <div className="flex items-center justify-center text-sm md:text-base order-1 md:order-2 whitespace-nowrap">
-          Build With <span className="text-rose-500 text-xl px-2">&#9825;</span> by &nbsp;
-          <Link to="mailto:balajiaadi2000@gmail.com" className="underline underline-offset-4 hover:text-purple-600 transition-colors">
+
+        <div className="flex flex-wrap items-center justify-center gap-1.5 order-1 md:order-2">
+          <span>Built with</span>
+          <span className="text-[#E34234] text-lg leading-none">&#9829;</span>
+          <span>by</span>
+          <a
+            href="mailto:balajiaadi2000@gmail.com"
+            className="font-semibold text-[#111827] hover:text-[#E34234] underline underline-offset-4 transition-colors"
+          >
             balajiaadi2000@gmail.com
-          </Link>
+          </a>
         </div>
 
-        <Link to="/" className="underline underline-offset-4 hover:text-purple-600 transition-colors text-sm md:text-base order-3">
+        <Link
+          to="/"
+          className="font-semibold text-[#E34234] hover:text-[#111827] underline underline-offset-4 transition-colors order-3"
+        >
           Bolo Namaste
         </Link>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
